@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+:root {
+  --hx-white: #ffffff;
+  --hx-obsidian: #080b12;
+  --hx-navy: #101b32;
+  --hx-blue: #176bff;
+  --hx-ice: #eaf2ff;
+  --hx-muted: #7d8798;
+  --hx-border: #e5e9f0;
+
+  /* Customizable Hero & Carousel Tokens */
+  --hero-bg: #ffffff;
+  --hero-ink: #1a1a1a;
+  --hero-muted: #9a8a8e;
+  --hero-body: #222222;
+  --hero-max-width: 1100px;
+  --hero-stack-radius: 24px;
+  --hero-cycle-duration: 700ms;
+  --hero-cycle-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --hero-float-duration: 6s;
+
+  /* Cinematic Video Hero Entrance Tokens */
+  --entrance-video-duration: 1.6s;
+  --entrance-text-duration: 1s;
+  --entrance-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --entrance-blur: 12px;
+
+  /* Pinned Helox Range Storytelling Tokens */
+  --range-bg: #ffffff;
+  --range-eyebrow: #f59e0b;
+  --range-title: #1a1a1a;
+  --range-desc: #6b7280;
+  --range-circle: #facc15;
+  --range-card-radius: 20px;
+  --range-col-gap: 40px;
+  --range-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --carousel-bg: #ece7e2;
+  --carousel-card-bg: #ffffff;
+  --carousel-card-radius: 20px;
+  --carousel-icon-accent: #d93829;
+  --carousel-hover-duration: 500ms;
+
+  /* Pinned 3-Step Storytelling Section Tokens */
+  --story-bg: #16170b;
+  --story-headline: #bfe0f0;
+  --story-body: #f4f2eb;
+  --story-pill-bg: #bfdff5;
+  --story-pill-ink: #16170b;
+  --story-glass-bg: rgba(28, 29, 17, 0.72);
+  --story-glass-border: rgba(255, 255, 255, 0.14);
+  --story-cookie-btn: #5f6046;
+  --story-frame-radius: 12px;
+  --story-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-white: var(--hx-white);
+  --color-obsidian: var(--hx-obsidian);
+  --color-navy: var(--hx-navy);
+  --color-electric: var(--hx-blue);
+  --color-ice: var(--hx-ice);
+  --color-muted: var(--hx-muted);
+  --color-border: var(--hx-border);
+
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-inter-tight), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: auto;
+  background-color: var(--hx-white);
+  color: var(--hx-obsidian);
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  background-color: var(--hx-white);
+  color: var(--hx-obsidian);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  max-width: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom thin architectural scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--hx-obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--hx-navy);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--hx-blue);
+}
+
+/* Technical hairline grid overlay */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 107, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 107, 255, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-tech-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(16, 27, 50, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 27, 50, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Underline animation for links */
+.nav-link-underline {
+  position: relative;
+}
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--hx-blue);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link-underline:hover::after,
+.nav-link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Hero & Carousel Pure CSS Animations */
+@keyframes hx-parallax-float {
+  0%,
+  100% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes hx-card-stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hx-line-reveal {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.hx-float-card {
+  animation: hx-parallax-float var(--hero-float-duration) ease-in-out infinite;
+}
+
+.hx-stagger-enter {
+  opacity: 0;
+  animation: hx-card-stagger-in 700ms var(--hero-cycle-ease) forwards;
+}
+
+.hx-line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+.hx-line-inner {
+  display: block;
+  transform: translateY(100%);
+  animation: hx-line-reveal 800ms var(--hero-cycle-ease) forwards;
+}
+
+/* Hide native scrollbar on horizontal carousel while keeping scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* Pre-JS hidden states to prevent flash of unstyled content on Hero Entrance */
+.hero-prehide-line {
+  opacity: 0;
+  transform: translateY(30px);
+  filter: blur(var(--entrance-blur));
+}
+.hero-prehide-btn {
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(var(--entrance-blur));
+}
+.hero-prehide-nav {
+  opacity: 0;
+  transform: translateY(-12px);
+  filter: blur(8px);
+}
+.hero-prehide-video {
+  transform: scale(1.15);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-prehide-line,
+  .hero-prehide-btn,
+  .hero-prehide-nav,
+  .hero-prehide-video {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hx-float-card,
+  .hx-stagger-enter,
+  .hx-line-inner {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

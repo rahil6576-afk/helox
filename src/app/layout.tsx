@@ -1,0 +1,80 @@
+import type { Metadata } from "next";
+import { Instrument_Serif, Inter_Tight, Geist_Mono } from "next/font/google";
+import "./globals.css";
+import LenisProvider from "@/components/LenisProvider";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import WhatsAppFloater from "@/components/WhatsAppFloater";
+
+const instrumentSerif = Instrument_Serif({
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  variable: "--font-inter-tight",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://heloxpower.com"),
+  title: {
+    default: "Helox Power | Precision Solar Inverters & Energy Technology",
+    template: "%s | Helox Power",
+  },
+  description:
+    "Helox Power engineers high-efficiency single-phase and three-phase grid-tie solar inverters (1.2 kW – 60 kW) with real-time monitoring and 24/7 after-sales support across India.",
+  keywords: [
+    "Helox Power",
+    "solar inverter India",
+    "on-grid solar inverter",
+    "single phase solar inverter",
+    "three phase solar inverter",
+    "X1 Mini G4",
+    "X1 Boost G4",
+    "X3 MIC G2",
+    "X3 Pro G2",
+    "X3 MGA G2",
+  ],
+  openGraph: {
+    title: "Helox Power | Powering a Brighter Future",
+    description:
+      "Intelligent solar energy solutions engineered for reliable performance, efficiency and a more sustainable tomorrow.",
+    url: "https://heloxpower.com",
+    siteName: "Helox Power",
+    locale: "en_IN",
+    type: "website",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${instrumentSerif.variable} ${interTight.variable} ${geistMono.variable}`}
+    >
+      <body className="min-h-screen flex flex-col bg-white text-[#080B12] font-sans antialiased">
+        <LenisProvider>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <WhatsAppFloater />
+        </LenisProvider>
+      </body>
+    </html>
+  );
+}
