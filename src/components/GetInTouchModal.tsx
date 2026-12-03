@@ -18,7 +18,6 @@ export function openGetInTouchModal() {
 
 export default function GetInTouchModal() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isMandatory, setIsMandatory] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const [fullName, setFullName] = useState("");
@@ -49,7 +48,6 @@ export default function GetInTouchModal() {
     if (alreadySubmitted) return;
 
     const timer = window.setTimeout(() => {
-      setIsMandatory(true);
       setSubmitted(false);
       setIsOpen(true);
     }, MANDATORY_DELAY_MS);
@@ -70,7 +68,11 @@ export default function GetInTouchModal() {
   if (!isOpen) return null;
 
   const handleClose = () => {
-    if (isMandatory && !submitted) return;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, "1");
+    } catch {
+      // ignore storage errors
+    }
     setIsOpen(false);
   };
 
@@ -81,7 +83,6 @@ export default function GetInTouchModal() {
     } catch {
       // ignore storage errors
     }
-    setIsMandatory(false);
     setSubmitted(true);
   };
 
@@ -97,17 +98,15 @@ export default function GetInTouchModal() {
         onClick={(e) => e.stopPropagation()}
         className="relative w-full max-w-4xl rounded-3xl overflow-hidden bg-white shadow-[0_32px_90px_-20px_rgba(8,11,18,0.65)] grid grid-cols-1 md:grid-cols-12 my-auto"
       >
-        {/* Close button only shown when not in mandatory pre-submit state */}
-        {(!isMandatory || submitted) && (
-          <button
-            type="button"
-            onClick={handleClose}
-            aria-label="Close message dialog"
-            className="absolute top-4 right-4 z-20 h-9 w-9 rounded-full border border-[#E5E9F0] bg-white text-[#080B12] flex items-center justify-center hover:bg-[#EAF2FF] hover:text-[#176BFF] transition-colors"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        )}
+        {/* Close button always visible so customers can dismiss the popup anytime */}
+        <button
+          type="button"
+          onClick={handleClose}
+          aria-label="Close message dialog"
+          className="absolute top-4 right-4 z-20 h-9 w-9 rounded-full border border-[#E5E9F0] bg-white text-[#080B12] flex items-center justify-center hover:bg-[#EAF2FF] hover:text-[#176BFF] transition-colors shadow-sm"
+        >
+          <X className="w-4 h-4" />
+        </button>
 
         {/* Left Dark Info Column */}
         <div className="relative overflow-hidden md:col-span-5 bg-[#080B12] text-white p-7 sm:p-9 flex flex-col justify-between gap-8">
@@ -223,9 +222,7 @@ export default function GetInTouchModal() {
                   Send Us a Message
                 </h3>
                 <p className="text-xs sm:text-sm text-[#7D8798] mt-1">
-                  {isMandatory
-                    ? "Please fill out this quick inquiry form to continue exploring Helox Power."
-                    : "Fill out the details below and an energy consultant will respond."}
+                  Fill out the details below and an energy consultant will respond.
                 </p>
               </div>
 

@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Quote, Star } from "lucide-react";
-import { prefersReducedMotion } from "@/lib/gsap";
 
 interface ReviewItem {
   id: string;
@@ -73,14 +72,13 @@ const SCROLL_SPEED_PX_PER_SEC = 48;
 
 export default function ReviewsCarouselSection() {
   const trackRef = useRef<HTMLDivElement>(null);
-  const [isPaused, setIsPaused] = useState(false);
-  const isDragging = useRef(false);
+  const isPausedRef = useRef(false);
+  const isDraggingRef = useRef(false);
   const dragStartX = useRef(0);
-  const dragStartScroll = useRef(0);
+  const offsetRef = useRef(0);
 
-  // Continuous 60fps marquee loop; pauses cleanly when hovered or dragged
+  // GPU translate3d 60fps marquee loop (works reliably across iOS, Android, and desktop)
   useEffect(() => {
-    if (prefersReducedMotion()) return;
     let rafId = 0;
     let lastTime = performance.now();
 
@@ -89,13 +87,18 @@ export default function ReviewsCarouselSection() {
       lastTime = now;
 
       const el = trackRef.current;
-      if (el && !isPaused && !isDragging.current) {
+      if (el) {
         const halfWidth = el.scrollWidth / 2;
         if (halfWidth > 0) {
-          el.scrollLeft += SCROLL_SPEED_PX_PER_SEC * dt;
-          if (el.scrollLeft >= halfWidth) {
-            el.scrollLeft -= halfWidth;
+          if (!isPausedRef.current && !isDraggingRef.current) {
+            offsetRef.current += SCROLL_SPEED_PX_PER_SEC * dt;
           }
+          if (offsetRef.current >= halfWidth) {
+            offsetRef.current -= halfWidth;
+          } else if (offsetRef.current < 0) {
+            offsetRef.current += halfWidth;
+          }
+          el.style.transform = `translate3d(${-offsetRef.current.toFixed(2)}px, 0, 0)`;
         }
       }
 
@@ -104,41 +107,31 @@ export default function ReviewsCarouselSection() {
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [isPaused]);
+  }, []);
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    const el = trackRef.current;
-    if (!el) return;
-    isDragging.current = true;
+    isDraggingRef.current = true;
+    isPausedRef.current = true;
     dragStartX.current = e.clientX;
-    dragStartScroll.current = el.scrollLeft;
-    el.setPointerCapture(e.pointerId);
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // ignore if pointer capture is unsupported
+    }
   };
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const el = trackRef.current;
-    if (!isDragging.current || !el) return;
-    const halfWidth = el.scrollWidth / 2;
+    if (!isDraggingRef.current) return;
     const dx = e.clientX - dragStartX.current;
-    let next = dragStartScroll.current - dx * 1.25;
-    if (halfWidth > 0) {
-      if (next < 0) {
-        next += halfWidth;
-        dragStartScroll.current += halfWidth;
-      } else if (next >= halfWidth) {
-        next -= halfWidth;
-        dragStartScroll.current -= halfWidth;
-      }
-    }
-    el.scrollLeft = next;
+    dragStartX.current = e.clientX;
+    offsetRef.current -= dx * 1.15;
   };
 
   const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    const el = trackRef.current;
-    if (!isDragging.current || !el) return;
-    isDragging.current = false;
+    isDraggingRef.current = false;
+    isPausedRef.current = false;
     try {
-      el.releasePointerCapture(e.pointerId);
+      e.currentTarget.releasePointerCapture(e.pointerId);
     } catch {
       // ignore if not captured
     }
@@ -160,24 +153,38 @@ export default function ReviewsCarouselSection() {
         </div>
       </div>
 
-      {/* Full-Bleed Continuous Infinite Marquee Track (pauses on hover) */}
+      {/* Full-Bleed Continuous Infinite Marquee Track (pauses on hover & touch) */}
       <div
-        ref={trackRef}
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
+        onMouseEnter={() => {
+          isPausedRef.current = true;
+        }}
+        onMouseLeave={() => {
+          isPausedRef.current = false;
+        }}
+        onTouchStart={() => {
+          isPausedRef.current = true;
+        }}
+        onTouchEnd={() => {
+          isPausedRef.current = false;
+        }}
+        onTouchCancel={() => {
+          isPausedRef.current = false;
+        }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        className="no-scrollbar mt-10 flex gap-6 overflow-x-auto px-5 sm:px-8 lg:px-12 pb-4 cursor-grab active:cursor-grabbing select-none"
+        className="mt-10 overflow-hidden cursor-grab active:cursor-grabbing select-none touch-pan-y"
       >
-        {LOOP_REVIEWS.map((review, idx) => (
-          <article
-            key={`${review.id}-${idx}`}
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            className="shrink-0 w-[84vw] sm:w-[400px] lg:w-[440px] bg-white border border-[#E5E9F0] p-7 sm:p-8 flex flex-col justify-between gap-6 hover:border-[#176BFF] transition-colors shadow-[0_16px_40px_-24px_rgba(8,11,18,0.14)]"
-          >
+        <div
+          ref={trackRef}
+          className="flex gap-6 px-5 sm:px-8 lg:px-12 pb-4 w-max will-change-transform"
+        >
+          {LOOP_REVIEWS.map((review, idx) => (
+            <article
+              key={`${review.id}-${idx}`}
+              className="shrink-0 w-[84vw] sm:w-[400px] lg:w-[440px] bg-white border border-[#E5E9F0] p-7 sm:p-8 flex flex-col justify-between gap-6 hover:border-[#176BFF] transition-colors shadow-[0_16px_40px_-24px_rgba(8,11,18,0.14)]"
+            >
             <div className="space-y-5">
               <div className="flex items-center justify-between gap-3">
                 <div
@@ -209,8 +216,9 @@ export default function ReviewsCarouselSection() {
                 {review.role} • {review.location}
               </p>
             </div>
-          </article>
-        ))}
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

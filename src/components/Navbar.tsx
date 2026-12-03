@@ -43,6 +43,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [mobileDropdown, setMobileDropdown] = useState<string | null>(null);
 
   const isHeroRoute = true;
 
@@ -234,45 +235,75 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="xl:hidden bg-white border-t border-[#E5E9F0] max-h-[calc(100vh-5.5rem)] overflow-y-auto px-6 py-6 space-y-4">
-          {NAV_ITEMS.map((item) => (
-            <div key={item.label} className="border-b border-[#E5E9F0] pb-3 last:border-none">
-              {item.children ? (
-                <div className="space-y-2">
-                  <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#7D8798]">
-                    {item.label}
+        <div className="xl:hidden bg-white border-t border-[#E5E9F0] max-h-[calc(100dvh-4.5rem)] overflow-y-auto px-6 pt-5 pb-10 space-y-3 shadow-xl">
+          {NAV_ITEMS.map((item) => {
+            const isChildActive =
+              item.children && item.children.some((c) => pathname === c.href);
+            const isExpanded = mobileDropdown === item.label;
+
+            return (
+              <div key={item.label} className="border-b border-[#E5E9F0] pb-3 last:border-none">
+                {item.children ? (
+                  <div>
+                    <button
+                      type="button"
+                      aria-expanded={isExpanded}
+                      onClick={() =>
+                        setMobileDropdown(isExpanded ? null : item.label)
+                      }
+                      className={`w-full flex items-center justify-between py-2 text-base font-medium transition-colors ${
+                        isChildActive || isExpanded ? "text-[#176BFF]" : "text-[#080B12]"
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform duration-300 ${
+                          isExpanded ? "rotate-180 text-[#176BFF]" : "text-[#7D8798]"
+                        }`}
+                      />
+                    </button>
+
+                    {isExpanded && (
+                      <div className="mt-2 pl-3 border-l-2 border-[#176BFF]/25 space-y-1.5">
+                        {item.children.map((sub) => (
+                          <Link
+                            key={sub.href}
+                            href={sub.href}
+                            onClick={() => setMobileOpen(false)}
+                            className={`flex items-center justify-between py-2 px-2.5 rounded-lg text-sm font-medium transition-colors ${
+                              pathname === sub.href
+                                ? "bg-[#EAF2FF] text-[#176BFF]"
+                                : "text-[#080B12] hover:bg-[#EAF2FF]/60 hover:text-[#176BFF]"
+                            }`}
+                          >
+                            <span>{sub.label}</span>
+                            <span className="font-mono text-[11px] text-[#7D8798]">{sub.sub}</span>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                   </div>
-                  <div className="pl-3 space-y-2">
-                    {item.children.map((sub) => (
-                      <Link
-                        key={sub.href}
-                        href={sub.href}
-                        className="flex items-center justify-between py-1.5 text-base font-medium text-[#080B12] hover:text-[#176BFF]"
-                      >
-                        <span>{sub.label}</span>
-                        <span className="font-mono text-xs text-[#7D8798]">{sub.sub}</span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <Link
-                  href={item.href}
-                  className={`block py-1.5 text-base font-medium ${pathname === item.href ? "text-[#176BFF]" : "text-[#080B12]"
+                ) : (
+                  <Link
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`block py-2 text-base font-medium ${
+                      pathname === item.href ? "text-[#176BFF]" : "text-[#080B12]"
                     }`}
-                >
-                  {item.label}
-                </Link>
-              )}
-            </div>
-          ))}
+                  >
+                    {item.label}
+                  </Link>
+                )}
+              </div>
+            );
+          })}
           <button
             type="button"
             onClick={() => {
               setMobileOpen(false);
               openGetInTouchModal();
             }}
-            className="flex items-center justify-center gap-2.5 w-full rounded-full bg-white text-[#080B12] border border-[#E5E9F0] py-3.5 text-sm font-medium shadow-sm"
+            className="hx-pill-effect [--hx-pill-fill:#176BFF] flex items-center justify-center gap-2.5 w-full rounded-full bg-white text-[#080B12] hover:text-white hover:border-[#176BFF] border border-[#E5E9F0] py-3.5 text-sm font-medium shadow-sm mt-2"
           >
             <span>Get in Touch</span>
             <ArrowRight className="w-4 h-4" />

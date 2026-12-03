@@ -253,9 +253,9 @@ export default function LayeredHero() {
 
       if (sectionRef.current && videoFrame) {
         const isDesktop = window.innerWidth >= 640;
-        const targetW = isDesktop ? 320 : 190;
-        const targetH = isDesktop ? 320 : 190;
-        const targetTop = isDesktop ? "14vh" : "12vh";
+        const targetW = isDesktop ? 320 : 148;
+        const targetH = isDesktop ? 320 : 148;
+        const targetTop = isDesktop ? "14vh" : "20vh";
 
         const resetFormation = () => {
           dragStateRef.current = null;
@@ -383,7 +383,7 @@ export default function LayeredHero() {
           const offset = dragOffsets[i] ?? { x: 0, y: 0 };
           const isDragging = draggingIndex === i;
           const zIndex = isDragging ? 60 : topCardIndex === i ? 45 : item.z;
-          const clusterScale = isMobile ? 0.55 : 1;
+          const clusterScale = isMobile ? 0.65 : 1;
 
           const transform = isHeroVideo
             ? `translate3d(calc(-50% + ${offset.x}px), ${offset.y}px, 0)`
@@ -412,7 +412,7 @@ export default function LayeredHero() {
                         ? "cursor-grab active:cursor-grabbing touch-none select-none"
                         : ""
                     }`
-                  : `absolute left-1/2 top-[12vh] sm:top-[14vh] w-[190px] h-[190px] sm:w-[320px] sm:h-[320px] ${
+                  : `absolute left-1/2 top-[20vh] sm:top-[14vh] w-[148px] h-[148px] sm:w-[320px] sm:h-[320px] ${
                       settled
                         ? "cursor-grab active:cursor-grabbing touch-none select-none"
                         : "pointer-events-none"

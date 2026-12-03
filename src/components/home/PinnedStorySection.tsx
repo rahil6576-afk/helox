@@ -456,21 +456,17 @@ export default function PinnedStorySection({
                 </div>
 
                 <h2
-                  className="font-serif lowercase text-left leading-[1.0] tracking-[-0.02em] text-[#BFE0F0]"
+                  className="font-serif lowercase text-left leading-[1.08] tracking-[-0.02em] text-[#BFE0F0]"
                   style={{
-                    fontSize: "clamp(36px, 9vw, 48px)",
+                    fontSize: "clamp(28px, 7.5vw, 40px)",
                     color: "var(--story-headline, #bfe0f0)",
                   }}
                 >
-                  {step.headlineLines.slice(0, 3).map((line) => (
-                    <span key={line} className="block">
-                      {line}
-                    </span>
-                  ))}
+                  {step.headlineLines.join(" ")}
                 </h2>
 
                 <p
-                  className="mt-4 font-serif text-[20px] leading-[1.35] max-w-[300px] text-[#F4F2EB]"
+                  className="mt-3 font-serif text-base sm:text-[18px] leading-[1.45] text-[#F4F2EB]"
                   style={{ color: "var(--story-body, #f4f2eb)" }}
                 >
                   {step.body}

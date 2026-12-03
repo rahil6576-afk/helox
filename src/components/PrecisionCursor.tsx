@@ -15,8 +15,11 @@ export default function PrecisionCursor() {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-    if (!finePointer.matches) return;
+    const hasFinePointer =
+      window.matchMedia("(any-pointer: fine)").matches ||
+      window.matchMedia("(hover: hover)").matches ||
+      navigator.maxTouchPoints === 0;
+    if (!hasFinePointer) return;
 
     const dot = dotRef.current;
     const ring = ringRef.current;
@@ -122,7 +125,7 @@ export default function PrecisionCursor() {
       <div
         ref={ringRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[9998] hidden rounded-full border transition-[width,height,background-color,border-color,opacity] duration-200 ease-out [@media(hover:hover)_and_(pointer:fine)]:block"
+        className="pointer-events-none fixed left-0 top-0 z-[9998] rounded-full border transition-[width,height,background-color,border-color,opacity] duration-200 ease-out"
         style={{
           width: 28,
           height: 28,
@@ -136,7 +139,7 @@ export default function PrecisionCursor() {
       <div
         ref={viewBadgeRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[9999] hidden h-20 w-20 items-center justify-center rounded-full bg-[#176BFF] font-mono text-xs font-semibold uppercase tracking-[0.18em] text-white shadow-[0_14px_34px_-6px_rgba(23,107,255,0.65)] transition-[opacity,scale] duration-200 ease-out [@media(hover:hover)_and_(pointer:fine)]:flex"
+        className="pointer-events-none fixed left-0 top-0 z-[9999] flex h-20 w-20 items-center justify-center rounded-full bg-[#176BFF] font-mono text-xs font-semibold uppercase tracking-[0.18em] text-white shadow-[0_14px_34px_-6px_rgba(23,107,255,0.65)] transition-[opacity,scale] duration-200 ease-out"
         style={{
           opacity: 0,
           scale: "0.75",
@@ -148,7 +151,7 @@ export default function PrecisionCursor() {
       <div
         ref={dotRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[9999] hidden h-[6px] w-[6px] rounded-full bg-[#007BFF] transition-opacity duration-150 [@media(hover:hover)_and_(pointer:fine)]:block"
+        className="pointer-events-none fixed left-0 top-0 z-[9999] h-[6px] w-[6px] rounded-full bg-[#007BFF] transition-opacity duration-150"
         style={{
           opacity: 0,
           willChange: "transform",

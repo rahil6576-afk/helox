@@ -68,7 +68,7 @@ const VERTEX_SHADER = /* glsl */ `
     gl_Position = projectionMatrix * mvPosition;
 
     float dist = max(1.5, -mvPosition.z);
-    gl_PointSize = clamp(aSize * uPixelRatio * (12.0 / dist), 1.4, 3.4);
+    gl_PointSize = clamp(aSize * max(uPixelRatio, 1.5) * (12.0 / dist), 2.0, 4.2);
 
     vSeed = aSeed;
     vBranchWeight = w23;
@@ -223,7 +223,6 @@ export default function ParticleOverlayCanvas() {
         canvas,
         alpha: true,
         antialias: false,
-        powerPreference: "high-performance",
       });
     } catch {
       return;
@@ -360,7 +359,7 @@ export default function ParticleOverlayCanvas() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[5] h-full w-full"
+      className="pointer-events-none fixed inset-0 z-[15] h-[100dvh] w-full"
     />
   );
 }

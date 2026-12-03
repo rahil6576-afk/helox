@@ -117,7 +117,8 @@ export default function HeloxRangePinned() {
       if (!wrapper || !sticky) return;
 
       const vh = window.innerHeight;
-      const n = RANGE_SLIDES.length;
+      const isMob = window.innerWidth < 768;
+      const n = isMob ? 2 : RANGE_SLIDES.length;
       const segSize = 1 / n;
 
       // Initialize slide 0 visible at progress 0
@@ -222,13 +223,18 @@ export default function HeloxRangePinned() {
     return (
       <section id="helox-range" className="bg-white py-20 px-5 sm:px-8 border-b border-[#E5E9F0]">
         <div className="mx-auto max-w-[1200px] space-y-16">
-          <div className="text-center">
+          <div className="hidden md:block text-center">
             <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#176BFF]">
               DISCOVER THE HELOX RANGE
             </span>
           </div>
-          {RANGE_SLIDES.map((slide) => (
-            <div key={slide.id} className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+          {RANGE_SLIDES.map((slide, idx) => (
+            <div
+              key={slide.id}
+              className={`grid grid-cols-1 md:grid-cols-2 gap-10 items-center ${
+                idx >= 2 ? "hidden md:grid" : ""
+              }`}
+            >
               <div className="relative aspect-[3/4] max-w-sm mx-auto w-full overflow-hidden rounded-[20px] bg-[#f8f9fb]">
                 <Image
                   src={slide.leftImage.src}
@@ -272,15 +278,15 @@ export default function HeloxRangePinned() {
     <section
       id="helox-range"
       ref={wrapperRef}
-      className="relative h-[450vh] border-b border-[#E5E9F0]"
+      className="relative h-[240vh] md:h-[450vh] border-b border-[#E5E9F0]"
       style={{ backgroundColor: "var(--range-bg)" }}
     >
       <div
         ref={stickyRef}
         className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center"
       >
-        {/* Top subtle identifier */}
-        <div className="absolute top-24 left-1/2 -translate-x-1/2 z-20 font-mono text-[11px] uppercase tracking-[0.2em] text-[#7D8798]">
+        {/* Top subtle identifier (hidden on mobile) */}
+        <div className="hidden md:block absolute top-24 left-1/2 -translate-x-1/2 z-20 font-mono text-[11px] uppercase tracking-[0.2em] text-[#7D8798]">
           DISCOVER THE HELOX RANGE • 0{activeIndex + 1} / 0{RANGE_SLIDES.length}
         </div>
 
@@ -338,7 +344,7 @@ export default function HeloxRangePinned() {
             ref={mobileStripRef}
             className="flex gap-4 px-8 h-full will-change-transform"
           >
-            {RANGE_SLIDES.map((slide) => (
+            {RANGE_SLIDES.slice(0, 2).map((slide) => (
               <div
                 key={`mob-${slide.id}`}
                 className="relative shrink-0 w-[68vw] h-full overflow-hidden bg-[#EAF2FF]/40 border border-[#E5E9F0]"
@@ -366,7 +372,9 @@ export default function HeloxRangePinned() {
                 ref={(el) => {
                   slideRefs.current[idx] = el;
                 }}
-                className={`absolute inset-0 flex flex-col items-center justify-center space-y-4 will-change-transform ${
+                className={`absolute inset-0 flex-col items-center justify-center space-y-4 will-change-transform ${
+                  idx >= 2 ? "hidden md:flex" : "flex"
+                } ${
                   isActive ? "pointer-events-auto" : "pointer-events-none"
                 }`}
                 style={{ opacity: idx === 0 ? 1 : 0 }}

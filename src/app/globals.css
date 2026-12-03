@@ -531,8 +531,8 @@ body {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Precision Dot Cursor — hide default cursor only on fine-pointer desktop, preserve inputs */
-@media (hover: hover) and (pointer: fine) {
+/* Precision Dot Cursor — hide default cursor on fine-pointer devices (including touchscreen laptops), preserve inputs */
+@media (any-pointer: fine) {
   body,
   a,
   button,

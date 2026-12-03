@@ -247,7 +247,9 @@ export default function ProjectsMapSection({
                 setActiveId(node.id);
                 setLightboxIndex(idx);
               }}
-              className={`group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border bg-[#0D1728] text-left hover:border-[#176BFF] transition-all duration-500 cursor-pointer ${isLight
+              className={`group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border bg-[#0D1728] text-left hover:border-[#176BFF] transition-all duration-500 cursor-pointer ${
+                idx >= 2 ? "hidden md:block" : ""
+              } ${isLight
                 ? "border-[#E5E9F0] shadow-[0_16px_36px_-20px_rgba(8,11,18,0.22)]"
                 : "border-white/10"
                 }`}
