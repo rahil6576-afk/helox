@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import indiaMap from "@svg-maps/india";
-import { ChevronLeft, ChevronRight, Expand, MapPin, ArrowUpRight, Radio, Zap, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, MapPin, ArrowUpRight, Radio, Zap, X } from "lucide-react";
 import { ensureGsap, gsap, prefersReducedMotion } from "@/lib/gsap";
 import { PROJECT_NODES, ProjectNode } from "@/data/projects";
 
@@ -242,6 +242,7 @@ export default function ProjectsMapSection({
             <button
               key={node.id}
               type="button"
+              data-cursor="view"
               onClick={() => {
                 setActiveId(node.id);
                 setLightboxIndex(idx);
@@ -262,10 +263,6 @@ export default function ProjectsMapSection({
 
               <span className="absolute top-4 left-4 rounded-full px-3 py-1 bg-[#070A12]/75 backdrop-blur-sm border border-white/15 font-mono text-[10px] uppercase tracking-[0.14em] text-[#E5EEFF]">
                 {node.category}
-              </span>
-              <span className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1.5 rounded-full bg-white/95 text-[#080B12] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] shadow-md">
-                <Expand className="w-3 h-3 text-[#176BFF]" />
-                View
               </span>
 
               <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 space-y-1.5">

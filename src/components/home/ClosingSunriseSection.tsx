@@ -112,7 +112,7 @@ export default function ClosingSunriseSection() {
       {/* Foreground Editorial Statement */}
       <div className="relative z-10 mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-8 pt-24">
         <span className="inline-block font-mono text-[11px] uppercase tracking-[0.24em] text-[#EAF2FF]/80">
-          [09] THE NEXT HORIZON
+          THE NEXT HORIZON
         </span>
 
         <h2 className="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.0] tracking-[-0.02em] text-white">

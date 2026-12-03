@@ -91,7 +91,7 @@ const DEFAULT_NAV_ITEMS: [FloatingNavItem, FloatingNavItem] = [
   { label: "REGISTER", href: "/register-complaint" },
 ];
 
-const COOKIE_STORAGE_KEY = "helox-story-cookie-dismissed";
+
 const DESKTOP_MEDIA = "(min-width: 900px)";
 const EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
 
@@ -107,8 +107,6 @@ export default function PinnedStorySection({
   id = "pinned-story",
   layers = DEFAULT_LAYERS,
   steps = DEFAULT_STEPS,
-  ctaLabel = "HOW IT WORKS",
-  ctaHref = "#how-it-works",
   navItems = DEFAULT_NAV_ITEMS,
 }: PinnedStorySectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -122,20 +120,14 @@ export default function PinnedStorySection({
   const [displayedStep, setDisplayedStep] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [cookieDismissed, setCookieDismissed] = useState(true);
   const triggerRef = useRef<ScrollTrigger | null>(null);
 
-  // Sync reduced-motion preference & localStorage cookie bar state on mount
+  // Sync reduced-motion preference on mount
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => setReducedMotion(mq.matches);
     const raf = requestAnimationFrame(() => {
       sync();
-      try {
-        setCookieDismissed(window.localStorage.getItem(COOKIE_STORAGE_KEY) === "1");
-      } catch {
-        setCookieDismissed(false);
-      }
     });
     mq.addEventListener("change", sync);
     return () => {
@@ -310,15 +302,6 @@ export default function PinnedStorySection({
     window.scrollTo({ top: targetY, behavior: "smooth" });
   };
 
-  const dismissCookieBar = () => {
-    setCookieDismissed(true);
-    try {
-      window.localStorage.setItem(COOKIE_STORAGE_KEY, "1");
-    } catch {
-      // ignore storage errors
-    }
-  };
-
   const current = steps[displayedStep] ?? steps[0];
 
   // Reduced-motion fallback: disable pinning & scrub, show all 4 images and 3 steps stacked
@@ -363,12 +346,6 @@ export default function PinnedStorySection({
                 <p className="mt-4 font-serif text-[20px] leading-[1.35] text-[#F4F2EB]">
                   {step.body}
                 </p>
-                <Link
-                  href={ctaHref}
-                  className="mt-6 inline-flex items-center justify-center rounded-full bg-[#BFDFF5] text-[#16170B] font-mono text-[12px] uppercase tracking-[0.08em] px-[22px] py-[14px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  {ctaLabel}
-                </Link>
               </article>
             ))}
           </div>
@@ -454,16 +431,6 @@ export default function PinnedStorySection({
               >
                 {current.body}
               </p>
-              <Link
-                href={ctaHref}
-                className="mt-6 inline-flex items-center justify-center rounded-full bg-[#BFDFF5] text-[#16170B] font-mono text-[12px] uppercase tracking-[0.08em] px-[22px] py-[14px] transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                style={{
-                  backgroundColor: "var(--story-pill-bg, #bfdff5)",
-                  color: "var(--story-pill-ink, #16170b)",
-                }}
-              >
-                {ctaLabel}
-              </Link>
             </div>
           </div>
         </div>
@@ -508,17 +475,6 @@ export default function PinnedStorySection({
                 >
                   {step.body}
                 </p>
-
-                <Link
-                  href={ctaHref}
-                  className="mt-6 inline-flex items-center justify-center rounded-full bg-[#BFDFF5] text-[#16170B] font-mono text-[12px] uppercase tracking-[0.08em] px-[22px] py-[14px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                  style={{
-                    backgroundColor: "var(--story-pill-bg, #bfdff5)",
-                    color: "var(--story-pill-ink, #16170b)",
-                  }}
-                >
-                  {ctaLabel}
-                </Link>
               </article>
             );
           })}
@@ -567,41 +523,8 @@ export default function PinnedStorySection({
           />
         </div>
 
-        {/* Bottom Area: Mobile stacks full-width cookie bar above centered glass nav; Desktop places nav center & cookie right */}
+        {/* Bottom Area: Centered glass nav */}
         <div className="min-[900px]:contents flex flex-col items-center gap-3 px-4 pb-2">
-          {!cookieDismissed && (
-            <div
-              role="region"
-              aria-label="Cookie preferences"
-              className="w-full min-[900px]:w-auto min-[900px]:absolute min-[900px]:bottom-5 min-[900px]:right-7 xl:right-11 z-30 flex items-center justify-between min-[900px]:justify-start gap-2.5 rounded-full pl-4 pr-1.5 py-1.5 backdrop-blur-md"
-              style={{
-                backgroundColor: "var(--story-glass-bg, rgba(28, 29, 17, 0.72))",
-                border: "1px solid var(--story-glass-border, rgba(255, 255, 255, 0.14))",
-              }}
-            >
-              <div className="flex items-center gap-2.5">
-                <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-white/75">
-                  COOKIE PREFERENCES
-                </span>
-                <span aria-hidden="true" className="h-3 w-px bg-white/20" />
-                <button
-                  type="button"
-                  onClick={dismissCookieBar}
-                  className="font-mono text-[10px] uppercase tracking-[0.1em] text-white/90 hover:text-white underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white rounded"
-                >
-                  MANAGE
-                </button>
-              </div>
-              <button
-                type="button"
-                onClick={dismissCookieBar}
-                className="rounded-full px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                style={{ backgroundColor: "var(--story-cookie-btn, #5f6046)" }}
-              >
-                OKAY
-              </button>
-            </div>
-          )}
 
           <nav
             aria-label="Quick actions"

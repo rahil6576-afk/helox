@@ -14,112 +14,6 @@ const FLY_CONFIGS = [
   { flyX: "110px", flyY: "105px", flyRot: 10, settleRot: 1, floatDur: "5.0s", floatDelay: "0.8s" },
 ];
 
-// Particle dot coordinates (0..100 x 0..120 viewBox) forming large numerals 1, 2, 3, 4, 5
-const DIGIT_POINTS: Record<number, [number, number][]> = {
-  1: [
-    [36, 26], [44, 20], [52, 14], [52, 24], [52, 34], [52, 44], [52, 54], [52, 64],
-    [52, 74], [52, 84], [52, 94], [52, 104], [34, 104], [43, 104], [61, 104], [70, 104],
-    [48, 20], [56, 30], [48, 40], [56, 50], [48, 60], [56, 70], [48, 80], [56, 90],
-  ],
-  2: [
-    [26, 28], [34, 18], [48, 14], [62, 16], [72, 24], [74, 36], [68, 48], [58, 58],
-    [46, 68], [34, 80], [26, 92], [24, 104], [36, 104], [48, 104], [60, 104], [74, 104],
-    [40, 22], [56, 20], [66, 30], [62, 52], [40, 74], [54, 98],
-  ],
-  3: [
-    [28, 24], [40, 16], [56, 14], [68, 20], [72, 32], [66, 44], [54, 52], [44, 54],
-    [58, 58], [70, 68], [74, 82], [68, 96], [56, 104], [40, 104], [28, 96], [48, 20],
-    [64, 38], [66, 76], [48, 98],
-  ],
-  4: [
-    [60, 14], [52, 26], [44, 38], [36, 50], [28, 62], [22, 72], [32, 72], [44, 72],
-    [56, 72], [68, 72], [78, 72], [60, 28], [60, 42], [60, 56], [60, 72], [60, 84],
-    [60, 96], [60, 106], [48, 44], [38, 66],
-  ],
-  5: [
-    [72, 16], [60, 16], [46, 16], [32, 16], [30, 28], [28, 40], [28, 52], [40, 50],
-    [54, 50], [66, 56], [74, 68], [74, 82], [68, 96], [56, 104], [40, 104], [28, 96],
-    [52, 22], [34, 46], [62, 62], [64, 90],
-  ],
-};
-
-// Precompute curved particle arrow points from top-right (1040, 88) bulging left-to-right toward ALL PRODUCTS (~980, 515)
-function buildCurvedArrowDots() {
-  const dots: { x: number; y: number; r: number; op: number }[] = [];
-  // Cubic bezier: P0=(1040, 88) -> P1=(870, 230) [left bulge] -> P2=(1160, 385) [right bulge] -> P3=(995, 510)
-  const p0 = { x: 1040, y: 88 };
-  const p1 = { x: 870, y: 230 };
-  const p2 = { x: 1160, y: 385 };
-  const p3 = { x: 995, y: 510 };
-
-  const steps = 64;
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    const mt = 1 - t;
-    const x =
-      mt * mt * mt * p0.x +
-      3 * mt * mt * t * p1.x +
-      3 * mt * t * t * p2.x +
-      t * t * t * p3.x;
-    const y =
-      mt * mt * mt * p0.y +
-      3 * mt * mt * t * p1.y +
-      3 * mt * t * t * p2.y +
-      t * t * t * p3.y;
-
-    dots.push({
-      x,
-      y,
-      r: i % 3 === 0 ? 2.2 : 1.4,
-      op: 0.45 + 0.45 * t,
-    });
-    // Subtle secondary scatter particle along the curve
-    if (i % 2 === 0) {
-      dots.push({
-        x: x + ((i % 4 === 0 ? 1 : -1) * 5),
-        y: y + ((i % 3 === 0 ? 1 : -1) * 4),
-        r: 1.1,
-        op: 0.35,
-      });
-    }
-  }
-
-  // Arrowhead chevron at P3 pointing down-left toward ALL PRODUCTS circle
-  const headWings: [number, number][] = [
-    [995, 510], [1002, 496], [1009, 482], [1016, 468],
-    [995, 510], [1011, 508], [1027, 506], [1042, 504],
-  ];
-  for (const [hx, hy] of headWings) {
-    dots.push({ x: hx, y: hy, r: 2.1, op: 0.95 });
-  }
-
-  return dots;
-}
-
-const CURVED_ARROW_DOTS = buildCurvedArrowDots();
-
-function ParticleDigit({ num }: { num: number }) {
-  const pts = DIGIT_POINTS[num] ?? DIGIT_POINTS[1];
-  return (
-    <svg
-      viewBox="0 0 100 120"
-      aria-hidden="true"
-      className="pointer-events-none absolute -left-7 sm:-left-10 -top-6 w-16 h-20 sm:w-20 sm:h-24 z-10 select-none"
-    >
-      {pts.map(([cx, cy], idx) => (
-        <circle
-          key={idx}
-          cx={cx}
-          cy={cy}
-          r={idx % 3 === 0 ? 2.4 : 1.6}
-          fill={idx % 2 === 0 ? "#176BFF" : "#347BEA"}
-          fillOpacity={idx % 4 === 0 ? 0.9 : 0.65}
-        />
-      ))}
-    </svg>
-  );
-}
-
 function EditorialProductCard({
   product,
   index,
@@ -145,9 +39,6 @@ function EditorialProductCard({
       href={`/products/${product.slug}`}
       className="group relative block max-w-[240px] lg:max-w-[250px] mx-auto will-change-[transform,opacity]"
     >
-      {/* Large particle-formed number 1..5 near each image */}
-      <ParticleDigit num={index + 1} />
-
       <div className="relative z-20 aspect-[4/3.5] w-full overflow-hidden bg-[#ECEEF2] border border-[#E5E9F0] p-4 sm:p-5 flex items-center justify-center shadow-[0_18px_40px_-24px_rgba(8,11,18,0.22)] group-hover:shadow-[0_24px_50px_-20px_rgba(23,107,255,0.24)] group-hover:border-[#176BFF] transition-all duration-500">
         <span className="absolute top-3 left-3.5 font-mono text-[11px] tracking-[0.12em] text-[#7D8798] group-hover:text-[#176BFF] transition-colors">
           {num}
@@ -193,7 +84,6 @@ export default function ProductShowcaseSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLAnchorElement | null)[]>([]);
-  const curvedArrowRef = useRef<SVGSVGElement>(null);
   const ctaBubbleRef = useRef<HTMLAnchorElement>(null);
   const ctaTextRef = useRef<HTMLSpanElement>(null);
   const ctaUnderlineRef = useRef<HTMLSpanElement>(null);
@@ -210,13 +100,12 @@ export default function ProductShowcaseSection() {
     };
   }, []);
 
-  // Scroll-synchronized flying gallery + curved particle arrow + ALL PRODUCTS drop expansion
+  // Scroll-synchronized flying gallery + ALL PRODUCTS drop expansion
   useEffect(() => {
     if (prefersReducedMotion()) return;
     ensureGsap();
 
     const cards = cardRefs.current.filter(Boolean) as HTMLAnchorElement[];
-    const arrowDots = curvedArrowRef.current?.querySelectorAll(".hx-arrow-dot");
     const bubble = ctaBubbleRef.current;
     const ctaText = ctaTextRef.current;
     const underline = ctaUnderlineRef.current;
@@ -238,7 +127,7 @@ export default function ProductShowcaseSection() {
         },
       });
 
-      // 1. Product cards + particle numbers 1..5 fly in and stick on screen
+      // 1. Product cards fly in and stick on screen
       cards.forEach((card, idx) => {
         const cfg = FLY_CONFIGS[idx] ?? FLY_CONFIGS[0];
         tl.fromTo(
@@ -263,23 +152,7 @@ export default function ProductShowcaseSection() {
         );
       });
 
-      // 2. Curved particle arrow forms from top-right bulging left-to-right toward ALL PRODUCTS
-      if (arrowDots && arrowDots.length) {
-        tl.fromTo(
-          arrowDots,
-          { opacity: 0, scale: 0.2 },
-          {
-            opacity: 1,
-            scale: 1,
-            stagger: 0.004,
-            duration: 0.22,
-            ease: "power2.out",
-          },
-          0.32
-        );
-      }
-
-      // 3. Small blue drop expands into the ALL PRODUCTS circle
+      // 2. Small blue drop expands into the ALL PRODUCTS circle
       if (bubble) {
         tl.fromTo(
           bubble,
@@ -358,26 +231,6 @@ export default function ProductShowcaseSection() {
         ref={stageRef}
         className="relative w-full md:min-h-[100svh] py-16 md:py-12 flex flex-col justify-center overflow-hidden"
       >
-        {/* Single Curved Particle Arrow (top-right bulging left-to-right, pointing to ALL PRODUCTS) */}
-        <svg
-          ref={curvedArrowRef}
-          viewBox="0 0 1200 760"
-          aria-hidden="true"
-          className="pointer-events-none hidden md:block absolute inset-0 w-full h-full z-10"
-        >
-          {CURVED_ARROW_DOTS.map((dot, idx) => (
-            <circle
-              key={idx}
-              cx={dot.x}
-              cy={dot.y}
-              r={dot.r}
-              fill={idx % 3 === 0 ? "#176BFF" : "#347BEA"}
-              fillOpacity={dot.op}
-              className="hx-arrow-dot"
-            />
-          ))}
-        </svg>
-
         <div className="relative z-20 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
           {/* Top Row: Left Card (1) | Centered Bold Display Title + Card (2) | Right Card (3) */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start">

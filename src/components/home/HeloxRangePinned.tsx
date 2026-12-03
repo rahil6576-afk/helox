@@ -253,7 +253,7 @@ export default function HeloxRangePinned() {
                 </p>
                 <Link
                   href={slide.href}
-                  className="inline-flex items-center gap-3 rounded-full border border-[#1a1a1a]/20 px-5 py-2.5 text-xs font-mono uppercase tracking-[0.12em] text-[#1a1a1a] hover:border-[#1a1a1a]"
+                  className="hx-pill-effect [--hx-pill-fill:#176BFF] inline-flex items-center gap-3 rounded-full border border-[#1a1a1a]/20 hover:border-[#176BFF] px-5 py-2.5 text-xs font-mono uppercase tracking-[0.12em] text-[#1a1a1a] hover:text-white transition-colors"
                 >
                   <span>Learn More</span>
                   <span className="w-6 h-6 rounded-full bg-[#176BFF] flex items-center justify-center text-white">
@@ -399,11 +399,11 @@ export default function HeloxRangePinned() {
                   <Link
                     href={slide.href}
                     tabIndex={isActive ? 0 : -1}
-                    className="inline-flex items-center gap-3 rounded-full border border-[#1a1a1a]/25 hover:border-[#1a1a1a] bg-white px-5 py-2.5 text-xs font-mono uppercase tracking-[0.12em] text-[#1a1a1a] transition-colors"
+                    className="hx-pill-effect [--hx-pill-fill:#176BFF] inline-flex items-center gap-3 rounded-full border border-[#1a1a1a]/25 hover:border-[#176BFF] bg-white px-5 py-2.5 text-xs font-mono uppercase tracking-[0.12em] text-[#1a1a1a] hover:text-white transition-colors"
                   >
                     <span>Learn More</span>
                     <span
-                      className="w-6 h-6 rounded-full flex items-center justify-center text-[#1a1a1a]"
+                      className="w-6 h-6 rounded-full flex items-center justify-center text-white"
                       style={{ backgroundColor: "var(--range-circle)" }}
                     >
                       <ArrowRight className="w-3.5 h-3.5" />
