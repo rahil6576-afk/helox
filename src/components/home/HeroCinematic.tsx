@@ -132,7 +132,7 @@ export default function HeroCinematic() {
           <div className="lg:col-span-4 space-y-7 order-1">
             <div className="hero-stagger space-y-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#176BFF]">
-                [01] SOLAR INVERTER SYSTEMS
+                SOLAR INVERTER SYSTEMS
               </p>
               <h1 className="font-serif text-5xl sm:text-6xl xl:text-[74px] leading-[0.98] tracking-[-0.02em] text-white">
                 Powering a <span className="italic text-[#EAF2FF]">brighter</span> future.

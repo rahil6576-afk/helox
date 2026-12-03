@@ -17,6 +17,7 @@ export default function WarrantyPage() {
         eyebrow="WARRANTY POLICY"
         title="Built for reliability."
         italicWord="Backed for years."
+        breakLine
         breadcrumb="WARRANTY"
         description="Transparent coverage for material factory defects, efficiency guarantees, replacement components, and authorized service labour."
       />

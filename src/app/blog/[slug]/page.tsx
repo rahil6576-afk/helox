@@ -21,6 +21,14 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.excerpt,
+    alternates: { canonical: `/blog/${post.id}` },
+    openGraph: {
+      title: `${post.title} | Helox Power`,
+      description: post.excerpt,
+      type: "article",
+      url: `https://heloxpower.com/blog/${post.id}`,
+      images: [{ url: post.image, alt: post.title }],
+    },
   };
 }
 

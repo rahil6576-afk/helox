@@ -194,7 +194,7 @@ export default function ProjectsMapSection({
         >
           <div className="space-y-4">
             <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#1677FF]">
-              [07] OUR PROJECTS &amp; REGIONAL PRESENCE
+              OUR PROJECTS &amp; REGIONAL PRESENCE
             </span>
             <h2 className="font-sans text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.03] tracking-[-0.02em]">
               Powering real-world{" "}
@@ -312,18 +312,18 @@ export default function ProjectsMapSection({
           </div>
 
           {/* 3-Column Centered Composition: Left Metrics | Center India Map | Right Metrics */}
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 py-8 lg:py-10">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-10 py-8 lg:py-10">
             {/* Left Nearby Metrics */}
-            <div className="lg:col-span-3 grid grid-cols-2 lg:grid-cols-1 gap-8 lg:gap-14 text-center lg:text-left order-2 lg:order-1">
+            <div className="lg:col-span-3 grid grid-cols-2 lg:grid-cols-1 gap-4 sm:gap-8 lg:gap-14 items-start text-center lg:text-left order-2 lg:order-1">
               {LEFT_METRICS.map((m) => (
                 <div key={m.label} className="space-y-1.5">
                   <div
-                    className={`font-sans text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight ${isLight ? "text-[#080B12]" : "text-white"
+                    className={`font-sans text-2xl sm:text-4xl lg:text-5xl font-light tracking-tight whitespace-nowrap ${isLight ? "text-[#080B12]" : "text-white"
                       }`}
                   >
                     {m.value}
                   </div>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#7D8798]">
+                  <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#7D8798] leading-snug">
                     {m.label}
                   </div>
                 </div>
@@ -565,16 +565,16 @@ export default function ProjectsMapSection({
             </div>
 
             {/* Right Nearby Metrics */}
-            <div className="lg:col-span-3 grid grid-cols-2 lg:grid-cols-1 gap-8 lg:gap-14 text-center lg:text-right order-3">
+            <div className="lg:col-span-3 grid grid-cols-2 lg:grid-cols-1 gap-4 sm:gap-8 lg:gap-14 items-start text-center lg:text-right order-3">
               {RIGHT_METRICS.map((m) => (
                 <div key={m.label} className="space-y-1.5">
                   <div
-                    className={`font-sans text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight ${isLight ? "text-[#080B12]" : "text-white"
+                    className={`font-sans text-2xl sm:text-4xl lg:text-5xl font-light tracking-tight whitespace-nowrap ${isLight ? "text-[#080B12]" : "text-white"
                       }`}
                   >
                     {m.value}
                   </div>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#7D8798]">
+                  <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#7D8798] leading-snug">
                     {m.label}
                   </div>
                 </div>

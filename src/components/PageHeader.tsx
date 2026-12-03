@@ -16,6 +16,7 @@ interface PageHeaderProps {
   heroImage?: string;
   heroImageAlt?: string;
   metrics?: HeroMetric[];
+  breakLine?: boolean;
 }
 
 const DEFAULT_HERO_BY_BREADCRUMB: Record<string, { image: string; alt: string }> = {
@@ -75,6 +76,7 @@ export default function PageHeader({
   breadcrumb,
   heroImage,
   heroImageAlt,
+  breakLine = false,
 }: PageHeaderProps) {
   const preset = DEFAULT_HERO_BY_BREADCRUMB[breadcrumb.toUpperCase()];
   const resolvedImage = heroImage ?? preset?.image ?? "/assets/scenes/hero-solar-architecture.jpg";
@@ -98,7 +100,13 @@ export default function PageHeader({
       {/* Centered Title & Breadcrumb (matching reference) */}
       <div className="relative z-10 mx-auto max-w-4xl px-5 sm:px-8 text-center space-y-4">
         <h1 className="font-sans font-semibold text-4xl sm:text-6xl lg:text-7xl leading-[1.04] tracking-[-0.025em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
-          {title} {italicWord && <span>{italicWord}</span>}
+          {title}
+          {italicWord && (
+            <>
+              {breakLine ? <br /> : " "}
+              <span>{italicWord}</span>
+            </>
+          )}
         </h1>
 
         <nav

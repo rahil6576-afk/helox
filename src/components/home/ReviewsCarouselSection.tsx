@@ -143,7 +143,7 @@ export default function ReviewsCarouselSection() {
         <div className="pb-10 border-b border-[#E5E9F0]">
           <div className="space-y-3 max-w-2xl">
             <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#176BFF]">
-              [09] CLIENT &amp; PARTNER REVIEWS
+              CLIENT &amp; PARTNER REVIEWS
             </span>
             <h2 className="font-sans text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.03] tracking-[-0.02em]">
               Trusted across{" "}

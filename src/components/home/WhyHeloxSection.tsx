@@ -7,13 +7,16 @@ export default function WhyHeloxSection() {
   const [active, setActive] = useState(0);
 
   return (
-    <section className="bg-white text-[#080B12] py-24 lg:py-32 border-b border-[#E5E9F0]">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+    <section
+      data-tech-section
+      className="bg-white text-[#080B12] py-24 lg:py-32 border-b border-[#E5E9F0]"
+    >
+      <div className="relative z-20 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Sticky Editorial Header */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
             <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#176BFF]">
-              [05] WHY HELOX POWER
+              WHY HELOX POWER
             </span>
             <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.03] tracking-[-0.02em]">
               Technology that makes a{" "}

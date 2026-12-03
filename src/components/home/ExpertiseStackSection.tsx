@@ -194,7 +194,7 @@ export default function ExpertiseStackSection() {
 
             <div className="lg:col-span-6 space-y-6">
               <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#176BFF]">
-                [03] OUR EXPERTISE
+                OUR EXPERTISE
               </span>
               <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.03] tracking-[-0.02em]">
                 Engineered for{" "}
@@ -396,7 +396,7 @@ export default function ExpertiseStackSection() {
             {/* Right: Editorial Split Content */}
             <div className="lg:col-span-6 space-y-6 lg:pl-8">
               <span className="circular-reveal inline-block font-mono text-[11px] uppercase tracking-[0.2em] text-[#176BFF]">
-                [04] CONTINUOUS HARVEST ARCHITECTURE
+                CONTINUOUS HARVEST ARCHITECTURE
               </span>
               <h2 className="circular-reveal font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.03] tracking-[-0.02em] text-[#080B12]">
                 Intelligent energy systems built to{" "}

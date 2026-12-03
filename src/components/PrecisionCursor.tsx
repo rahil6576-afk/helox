@@ -15,26 +15,27 @@ export default function PrecisionCursor() {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    const hasFinePointer =
-      window.matchMedia("(any-pointer: fine)").matches ||
-      window.matchMedia("(hover: hover)").matches ||
-      navigator.maxTouchPoints === 0;
-    if (!hasFinePointer) return;
+    const isTouchOnly =
+      window.matchMedia("(pointer: coarse)").matches &&
+      !window.matchMedia("(any-pointer: fine)").matches;
+    if (isTouchOnly) return;
 
     const dot = dotRef.current;
     const ring = ringRef.current;
     const viewBadge = viewBadgeRef.current;
     if (!dot || !ring || !viewBadge) return;
 
-    let mouseX = -100;
-    let mouseY = -100;
-    let ringX = -100;
-    let ringY = -100;
+    let mouseX = window.innerWidth * 0.5;
+    let mouseY = window.innerHeight * 0.5;
+    let ringX = mouseX;
+    let ringY = mouseY;
     let visible = false;
     let hoveringInteractive = false;
     let hoveringView = false;
     let overTextInput = false;
     let rafId = 0;
+
+    document.documentElement.classList.add("hx-custom-cursor");
 
     const updateVisibility = () => {
       const show = visible && !overTextInput;
@@ -65,9 +66,9 @@ export default function PrecisionCursor() {
       rafId = requestAnimationFrame(tick);
     };
 
-    const onMouseMove = (e: MouseEvent) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
+    const handleMove = (clientX: number, clientY: number, targetEl: EventTarget | null) => {
+      mouseX = clientX;
+      mouseY = clientY;
 
       if (!visible) {
         visible = true;
@@ -77,17 +78,13 @@ export default function PrecisionCursor() {
 
       dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
 
-      const target = e.target as HTMLElement | null;
-      const isText = Boolean(target?.closest(TEXT_INPUT_SELECTOR));
-      const isView = !isText && Boolean(target?.closest(VIEW_SELECTOR));
-      const isInteractive = !isText && !isView && Boolean(target?.closest(INTERACTIVE_SELECTOR));
+      const target = targetEl as HTMLElement | null;
+      const isText = Boolean(target?.closest?.(TEXT_INPUT_SELECTOR));
+      const isView = !isText && Boolean(target?.closest?.(VIEW_SELECTOR));
+      const isInteractive = !isText && !isView && Boolean(target?.closest?.(INTERACTIVE_SELECTOR));
 
-      if (isText !== overTextInput) {
-        overTextInput = isText;
-      }
-      if (isView !== hoveringView) {
-        hoveringView = isView;
-      }
+      overTextInput = isText;
+      hoveringView = isView;
       if (isInteractive !== hoveringInteractive) {
         hoveringInteractive = isInteractive;
         updateRingStyle();
@@ -95,28 +92,35 @@ export default function PrecisionCursor() {
       updateVisibility();
     };
 
-    const onMouseLeave = () => {
-      visible = false;
-      updateVisibility();
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      document.documentElement.classList.add("hx-custom-cursor");
+      handleMove(e.clientX, e.clientY, e.target);
     };
 
-    const onMouseEnter = () => {
-      visible = true;
+    const onMouseMove = (e: MouseEvent) => {
+      document.documentElement.classList.add("hx-custom-cursor");
+      handleMove(e.clientX, e.clientY, e.target);
+    };
+
+    const onDocLeave = () => {
+      visible = false;
       updateVisibility();
     };
 
     updateRingStyle();
     rafId = requestAnimationFrame(tick);
 
-    document.addEventListener("mousemove", onMouseMove, { passive: true });
-    document.documentElement.addEventListener("mouseleave", onMouseLeave);
-    document.documentElement.addEventListener("mouseenter", onMouseEnter);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("mousemove", onMouseMove, { passive: true });
+    document.addEventListener("mouseleave", onDocLeave);
 
     return () => {
       cancelAnimationFrame(rafId);
-      document.removeEventListener("mousemove", onMouseMove);
-      document.documentElement.removeEventListener("mouseleave", onMouseLeave);
-      document.documentElement.removeEventListener("mouseenter", onMouseEnter);
+      document.documentElement.classList.remove("hx-custom-cursor");
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("mousemove", onMouseMove);
+      document.removeEventListener("mouseleave", onDocLeave);
     };
   }, []);
 
@@ -125,7 +129,7 @@ export default function PrecisionCursor() {
       <div
         ref={ringRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[9998] rounded-full border transition-[width,height,background-color,border-color,opacity] duration-200 ease-out"
+        className="pointer-events-none fixed left-0 top-0 z-[2147483646] rounded-full border transition-[width,height,background-color,border-color,opacity] duration-200 ease-out"
         style={{
           width: 28,
           height: 28,
@@ -139,7 +143,7 @@ export default function PrecisionCursor() {
       <div
         ref={viewBadgeRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[9999] flex h-20 w-20 items-center justify-center rounded-full bg-[#176BFF] font-mono text-xs font-semibold uppercase tracking-[0.18em] text-white shadow-[0_14px_34px_-6px_rgba(23,107,255,0.65)] transition-[opacity,scale] duration-200 ease-out"
+        className="pointer-events-none fixed left-0 top-0 z-[2147483647] flex h-20 w-20 items-center justify-center rounded-full bg-[#176BFF] font-mono text-xs font-semibold uppercase tracking-[0.18em] text-white shadow-[0_14px_34px_-6px_rgba(23,107,255,0.65)] transition-[opacity,scale] duration-200 ease-out"
         style={{
           opacity: 0,
           scale: "0.75",
@@ -151,7 +155,7 @@ export default function PrecisionCursor() {
       <div
         ref={dotRef}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[9999] h-[6px] w-[6px] rounded-full bg-[#007BFF] transition-opacity duration-150"
+        className="pointer-events-none fixed left-0 top-0 z-[2147483647] h-[6px] w-[6px] rounded-full bg-[#007BFF] transition-opacity duration-150"
         style={{
           opacity: 0,
           willChange: "transform",

@@ -207,8 +207,78 @@ export default function ProductShowcaseSection() {
     });
 
     mm.add("(max-width: 767px)", () => {
-      const tl = buildTimeline(false);
-      return () => tl.kill();
+      const mobileTweens: gsap.core.Animation[] = [];
+
+      // Mobile: each product card flies in one-by-one as it enters the viewport (scrubbed for reverse scroll too)
+      cards.forEach((card, idx) => {
+        const cfg = FLY_CONFIGS[idx] ?? FLY_CONFIGS[0];
+        const tween = gsap.fromTo(
+          card,
+          {
+            x: parseFloat(cfg.flyX) * 0.45,
+            y: 64,
+            rotation: cfg.flyRot * 0.6,
+            scale: 0.84,
+            opacity: 0,
+          },
+          {
+            x: 0,
+            y: 0,
+            rotation: cfg.settleRot,
+            scale: 1,
+            opacity: 1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 90%",
+              end: "top 48%",
+              scrub: 0.55,
+              invalidateOnRefresh: true,
+            },
+          }
+        );
+        mobileTweens.push(tween);
+      });
+
+      // Mobile: ALL PRODUCTS blue drop + text fade + underline sweep on its own scroll trigger
+      if (bubble) {
+        const ctaTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: bubble,
+            start: "top 92%",
+            end: "top 54%",
+            scrub: 0.55,
+            invalidateOnRefresh: true,
+          },
+        });
+        ctaTl.fromTo(
+          bubble,
+          { scale: 0.18 },
+          { scale: 1, duration: 0.55, ease: "power3.out" },
+          0
+        );
+        if (ctaText) {
+          ctaTl.fromTo(
+            ctaText,
+            { opacity: 0, y: 10 },
+            { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" },
+            0.45
+          );
+        }
+        if (underline) {
+          ctaTl.fromTo(
+            underline,
+            { opacity: 0, x: -140, scaleX: 0.3 },
+            { opacity: 0.92, x: 0, scaleX: 1, duration: 0.32, ease: "power3.out" },
+            0.62
+          );
+        }
+        mobileTweens.push(ctaTl);
+      }
+
+      return () => {
+        mobileTweens.forEach((anim) => anim.kill());
+      };
     });
 
     return () => {
@@ -249,7 +319,7 @@ export default function ProductShowcaseSection() {
 
             <div className="md:col-span-4 flex flex-col items-center text-center">
               <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#176BFF] mb-2">
-                [06] DISCOVER HELOX RANGE
+                DISCOVER HELOX RANGE
               </span>
               <h2
                 className="font-sans font-extrabold uppercase tracking-[-0.04em] leading-[0.88] text-[#080B12]"

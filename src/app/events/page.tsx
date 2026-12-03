@@ -86,12 +86,12 @@ export default function EventsPage() {
                     </span>
                   </div>
 
-                  <div className="p-6 flex-1 flex flex-col justify-between w-full">
+                  <div className="p-6 flex-1 flex flex-col justify-start w-full">
                     <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-[#7D8798]">
                       <span>{ev.location}</span>
                       <span className="text-[#176BFF]">0{i + 1}</span>
                     </div>
-                    <h3 className="font-serif text-2xl text-[#080B12] mt-3 group-hover:text-[#176BFF] transition-colors">
+                    <h3 className="font-serif text-2xl text-[#080B12] mt-3 text-center group-hover:text-[#176BFF] transition-colors">
                       {ev.name}
                     </h3>
                   </div>

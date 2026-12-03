@@ -21,6 +21,13 @@ export async function generateMetadata({
   return {
     title: `${product.displayName} (${product.powerRange}) | ${product.phaseLabel}`,
     description: product.shortDescription,
+    alternates: { canonical: `/products/${product.slug}` },
+    openGraph: {
+      title: `${product.displayName} (${product.powerRange}) | Helox Power`,
+      description: product.shortDescription,
+      url: `https://heloxpower.com/products/${product.slug}`,
+      images: [{ url: product.image, alt: product.displayName }],
+    },
   };
 }
 

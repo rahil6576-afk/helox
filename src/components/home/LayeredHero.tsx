@@ -473,6 +473,7 @@ export default function LayeredHero() {
           ref={contentRef}
           className="absolute inset-0 z-40 mx-auto max-w-5xl px-5 sm:px-8 text-center flex flex-col items-center justify-center pointer-events-auto"
         >
+          <div data-hero-exclusion className="flex flex-col items-center">
           <h1
             className="font-sans font-light tracking-[-0.025em] leading-[1.04] text-white"
             style={{ fontSize: "clamp(48px, 7vw, 96px)" }}
@@ -518,6 +519,7 @@ export default function LayeredHero() {
             >
               Discover Helox
             </Link>
+          </div>
           </div>
         </div>
 

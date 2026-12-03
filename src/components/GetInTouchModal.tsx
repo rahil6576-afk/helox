@@ -6,7 +6,8 @@ import { ArrowRight, CheckCircle2, Mail, MapPin, Phone, X } from "lucide-react";
 import { COMPANY } from "@/data/company";
 
 const STORAGE_KEY = "helox-lead-submitted";
-const MANDATORY_DELAY_MS = 40_000;
+const DISMISS_SESSION_KEY = "helox-popup-dismissed-v1";
+const POPUP_DELAY_MS = 15_000;
 
 export const OPEN_GET_IN_TOUCH_EVENT = "helox:open-get-in-touch";
 
@@ -37,31 +38,45 @@ export default function GetInTouchModal() {
     return () => window.removeEventListener(OPEN_GET_IN_TOUCH_EVENT, handleOpen);
   }, []);
 
-  // Mandatory 40-second popup gate if user hasn't already submitted the form
+  // Timed popup if user hasn't already submitted or dismissed in this session
   useEffect(() => {
-    let alreadySubmitted = false;
+    let skip = false;
     try {
-      alreadySubmitted = window.localStorage.getItem(STORAGE_KEY) === "1";
+      skip =
+        window.localStorage.getItem(STORAGE_KEY) === "1" ||
+        window.sessionStorage.getItem(DISMISS_SESSION_KEY) === "1";
     } catch {
-      alreadySubmitted = false;
+      skip = false;
     }
-    if (alreadySubmitted) return;
+    if (skip) return;
 
     const timer = window.setTimeout(() => {
       setSubmitted(false);
       setIsOpen(true);
-    }, MANDATORY_DELAY_MS);
+    }, POPUP_DELAY_MS);
 
     return () => window.clearTimeout(timer);
   }, []);
 
-  // Lock background scroll while modal is open
+  // Lock background scroll & support Escape key while modal is open
   useEffect(() => {
     if (!isOpen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        try {
+          window.sessionStorage.setItem(DISMISS_SESSION_KEY, "1");
+        } catch {
+          // ignore storage errors
+        }
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [isOpen]);
 
@@ -69,7 +84,7 @@ export default function GetInTouchModal() {
 
   const handleClose = () => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, "1");
+      window.sessionStorage.setItem(DISMISS_SESSION_KEY, "1");
     } catch {
       // ignore storage errors
     }
@@ -92,18 +107,18 @@ export default function GetInTouchModal() {
       aria-modal="true"
       aria-label="Send Us a Message"
       onClick={handleClose}
-      className="fixed inset-0 z-[100] bg-[#080B12]/75 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-[100] bg-[#080B12]/75 backdrop-blur-md flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl rounded-3xl overflow-hidden bg-white shadow-[0_32px_90px_-20px_rgba(8,11,18,0.65)] grid grid-cols-1 md:grid-cols-12 my-auto"
+        className="relative w-full max-w-4xl max-h-[92dvh] overflow-y-auto rounded-3xl bg-white shadow-[0_32px_90px_-20px_rgba(8,11,18,0.65)] grid grid-cols-1 md:grid-cols-12 my-auto"
       >
-        {/* Close button always visible so customers can dismiss the popup anytime */}
+        {/* Close button always visible on both phone and laptop */}
         <button
           type="button"
           onClick={handleClose}
           aria-label="Close message dialog"
-          className="absolute top-4 right-4 z-20 h-9 w-9 rounded-full border border-[#E5E9F0] bg-white text-[#080B12] flex items-center justify-center hover:bg-[#EAF2FF] hover:text-[#176BFF] transition-colors shadow-sm"
+          className="fixed sm:absolute top-5 right-5 sm:top-4 sm:right-4 z-30 h-10 w-10 rounded-full border border-[#E5E9F0] bg-white text-[#080B12] flex items-center justify-center hover:bg-[#EAF2FF] hover:text-[#176BFF] transition-colors shadow-md"
         >
           <X className="w-4 h-4" />
         </button>

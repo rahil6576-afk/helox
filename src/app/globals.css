@@ -531,20 +531,19 @@ body {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Precision Dot Cursor — hide default cursor on fine-pointer devices (including touchscreen laptops), preserve inputs */
-@media (any-pointer: fine) {
-  body,
-  a,
-  button,
-  [role="button"] {
-    cursor: none !important;
-  }
+/* Precision Dot Cursor — only hide default cursor when PrecisionCursor is actively mounted and visible */
+html.hx-custom-cursor,
+html.hx-custom-cursor body,
+html.hx-custom-cursor a,
+html.hx-custom-cursor button,
+html.hx-custom-cursor [role="button"] {
+  cursor: none !important;
+}
 
-  input,
-  textarea,
-  [contenteditable="true"] {
-    cursor: text !important;
-  }
+html.hx-custom-cursor input,
+html.hx-custom-cursor textarea,
+html.hx-custom-cursor [contenteditable="true"] {
+  cursor: text !important;
 }
 
 /* Respect reduced motion */

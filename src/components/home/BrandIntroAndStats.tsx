@@ -6,6 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { ensureGsap, gsap, prefersReducedMotion } from "@/lib/gsap";
 import { CONFIGURABLE_STATS } from "@/data/company";
 import MagneticButton from "@/components/MagneticButton";
+import { updateParticleEngineState } from "@/lib/particleEngine";
 
 function BenchmarkIllustration({
   id,
@@ -253,10 +254,13 @@ export default function BrandIntroAndStats() {
     return () => ctx.revert();
   }, []);
 
-  // Intersection Observer for Blue Energy Formation Animation
+  // Intersection Observer for Statistics Number & Particle Ring Synchronization
   useEffect(() => {
     if (prefersReducedMotion()) {
-      const raf = requestAnimationFrame(() => setBenchmarksVisible(true));
+      const raf = requestAnimationFrame(() => {
+        setBenchmarksVisible(true);
+        updateParticleEngineState({ statsActivated: true });
+      });
       return () => cancelAnimationFrame(raf);
     }
 
@@ -267,8 +271,10 @@ export default function BrandIntroAndStats() {
       ([entry]) => {
         if (entry.isIntersecting) {
           setBenchmarksVisible(true);
+          updateParticleEngineState({ statsActivated: true });
         } else if (entry.boundingClientRect.top > window.innerHeight) {
           setBenchmarksVisible(false);
+          updateParticleEngineState({ statsActivated: false });
         }
       },
       { threshold: 0.05 }
@@ -324,7 +330,7 @@ export default function BrandIntroAndStats() {
           <div className="lg:col-span-6 lg:pl-8 space-y-8">
             <div className="intro-reveal space-y-4">
               <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#176BFF]">
-                [02] BRAND INTRODUCTION
+                BRAND INTRODUCTION
               </span>
               <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.03] tracking-[-0.02em] text-[#080B12]">
                 Energy solutions.{" "}
@@ -400,6 +406,7 @@ export default function BrandIntroAndStats() {
                 return (
                   <div
                     key={stat.id}
+                    data-stat-card={idx}
                     className="relative p-7 lg:p-9 bg-white flex flex-col justify-between min-h-[176px]"
                   >
                     {/* Animated Blue Border-Drawing SVG Overlay */}
