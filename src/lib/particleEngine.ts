@@ -19,6 +19,9 @@ export interface ParticleEngineState {
   statsActivated: boolean;
   techWeight: number;
   techCenter: [number, number];
+  cardHoverActive: number;
+  /** NDC [left, bottom, right, top] of hovered category/product card */
+  cardHoverRect: [number, number, number, number];
   lightSurface: number;
   /** Normalized screen-space exclusion rect [minX, minY, maxX, maxY] in 0..1 */
   exclusionRect: [number, number, number, number];
@@ -32,6 +35,8 @@ const engineState: ParticleEngineState = {
   statsActivated: false,
   techWeight: 0,
   techCenter: [0, 0],
+  cardHoverActive: 0,
+  cardHoverRect: [-0.2, -0.2, 0.2, 0.2],
   lightSurface: 0,
   exclusionRect: [0.22, 0.28, 0.78, 0.68],
 };

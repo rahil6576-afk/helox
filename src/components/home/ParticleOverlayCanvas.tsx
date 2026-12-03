@@ -29,6 +29,8 @@ const VERTEX_SHADER = /* glsl */ `
   uniform float uStatsActivated;
   uniform float uTechWeight;
   uniform vec2 uTechCenter;
+  uniform float uCardHoverWeight;
+  uniform vec4 uCardHoverRect;
   uniform float uAspect;
   uniform float uPixelRatio;
   uniform vec4 uExclusionBox;
@@ -43,6 +45,8 @@ const VERTEX_SHADER = /* glsl */ `
   varying float vTechGold;
   varying float vTechPulse;
   varying float vTechReveal;
+  varying float vCardOutline;
+  varying float vCardPulse;
   varying float vSolarConvert;
   varying float vDepth;
   varying float vExclusionFade;
@@ -180,6 +184,37 @@ const VERTEX_SHADER = /* glsl */ `
       statsBright = (aSeed > 0.86 ? 0.85 : 0.0) + orbSweep * 0.65 * uStatsActivated;
     }
 
+    // -------------------------------------------------------
+    // PRODUCT CATEGORIES HOVER: SILHOUETTE OUTLINE + TRAVELLING PULSE
+    // -------------------------------------------------------
+    float cardOutline = 0.0;
+    float cardPulse = 0.0;
+    if (uCardHoverWeight > 0.005 && aSeed < 0.36) {
+      float tPerim = aSeed / 0.36; // 0..1 around card perimeter
+      float L = uCardHoverRect.x;
+      float B = uCardHoverRect.y;
+      float R = uCardHoverRect.z;
+      float T = uCardHoverRect.w;
+      vec2 perimNdc;
+      if (tPerim < 0.25) {
+        perimNdc = vec2(mix(L, R, tPerim * 4.0), T);
+      } else if (tPerim < 0.5) {
+        perimNdc = vec2(R, mix(T, B, (tPerim - 0.25) * 4.0));
+      } else if (tPerim < 0.75) {
+        perimNdc = vec2(mix(R, L, (tPerim - 0.5) * 4.0), B);
+      } else {
+        perimNdc = vec2(L, mix(B, T, (tPerim - 0.75) * 4.0));
+      }
+      // Subtle organic jitter around the card border
+      perimNdc += vec2(sin(aStreamOffset * 31.0 + uTime * 1.4), cos(aStreamOffset * 23.0 + uTime * 1.2)) * 0.005;
+
+      vec2 baseNdc = clipPos.xy / max(0.0001, clipPos.w);
+      vec2 blendedNdc = mix(baseNdc, perimNdc, uCardHoverWeight);
+      clipPos = vec4(blendedNdc * clipPos.w, clipPos.z, clipPos.w);
+      cardOutline = uCardHoverWeight;
+      cardPulse = smoothstep(0.14, 0.0, abs(fract(tPerim - uTime * 0.42) - 0.5)) * uCardHoverWeight;
+    }
+
     gl_Position = clipPos;
 
     // Screen-space (0..1, top-left origin) check for Content Exclusion Zone
@@ -212,6 +247,8 @@ const VERTEX_SHADER = /* glsl */ `
     vTechGold = aTechMeta.y;
     vTechPulse = techPulse;
     vTechReveal = techReveal;
+    vCardOutline = cardOutline;
+    vCardPulse = cardPulse;
     vSolarConvert = solarConvert;
     vDepth = clamp(1.0 - (dist - 4.0) / 14.0, 0.35, 1.0);
     vPulse = pulse;
@@ -231,6 +268,8 @@ const FRAGMENT_SHADER = /* glsl */ `
   varying float vTechGold;
   varying float vTechPulse;
   varying float vTechReveal;
+  varying float vCardOutline;
+  varying float vCardPulse;
   varying float vSolarConvert;
   varying float vDepth;
   varying float vExclusionFade;
@@ -277,6 +316,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     vec3 finalCol = mix(downstreamCol, heroCol, vHeroWeight);
     finalCol = mix(finalCol, statsCol, vStatsWeight);
     finalCol = mix(finalCol, techCol, vTechWeight);
+    finalCol = mix(finalCol, mix(electricBlue, coolWhite, vCardPulse), vCardOutline);
 
     float surfaceAlpha = mix(0.66, 0.84, clamp(uLightSurface, 0.0, 1.0));
     float heroAlpha = mix(0.58, 0.86, vSolarConvert) + vPulse * 0.14;
@@ -288,8 +328,9 @@ const FRAGMENT_SHADER = /* glsl */ `
     float targetAlpha = mix(surfaceAlpha, heroAlpha, vHeroWeight);
     targetAlpha = mix(targetAlpha, statsAlpha, vStatsWeight);
     targetAlpha = mix(targetAlpha, techAlpha, vTechWeight);
+    targetAlpha = mix(targetAlpha, 0.72 + vCardPulse * 0.28, vCardOutline);
 
-    float finalAlpha = alpha * mix(vDepth, 1.0, max(vStatsWeight, vTechWeight) * 0.75) * targetAlpha * vExclusionFade;
+    float finalAlpha = alpha * mix(vDepth, 1.0, max(max(vStatsWeight, vTechWeight), vCardOutline) * 0.75) * targetAlpha * vExclusionFade;
     gl_FragColor = vec4(finalCol, clamp(finalAlpha, 0.0, 0.95));
   }
 `;
@@ -367,6 +408,8 @@ export default function ParticleOverlayCanvas() {
       uStatsActivated: { value: initial.statsActivated ? 1 : 0 },
       uTechWeight: { value: initial.techWeight },
       uTechCenter: { value: new THREE.Vector2(...initial.techCenter) },
+      uCardHoverWeight: { value: 0 },
+      uCardHoverRect: { value: new THREE.Vector4(...initial.cardHoverRect) },
       uAspect: { value: window.innerWidth / Math.max(1, window.innerHeight) },
       uPixelRatio: { value: pixelRatio },
       uLightSurface: { value: initial.lightSurface },
@@ -573,6 +616,9 @@ export default function ParticleOverlayCanvas() {
           (st.techCenter[0] - uniforms.uTechCenter.value.x) * 0.12;
         uniforms.uTechCenter.value.y +=
           (st.techCenter[1] - uniforms.uTechCenter.value.y) * 0.12;
+        uniforms.uCardHoverWeight.value +=
+          (st.cardHoverActive - uniforms.uCardHoverWeight.value) * 0.12;
+        uniforms.uCardHoverRect.value.set(...st.cardHoverRect);
         uniforms.uLightSurface.value +=
           (st.lightSurface - uniforms.uLightSurface.value) * 0.14;
         renderer.render(scene, camera);

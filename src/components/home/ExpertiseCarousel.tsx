@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Sun, Building2, Factory, ShieldCheck, ArrowUpRight } from "lucide-react";
+import { updateParticleEngineState } from "@/lib/particleEngine";
 
 const EXPERTISE_CARDS = [
   {
@@ -75,7 +76,24 @@ export default function ExpertiseCarousel() {
               <Link
                 key={card.id}
                 href={card.href}
-                className="group relative h-[380px] sm:h-[400px] flex flex-col justify-between p-7 overflow-hidden select-none transition-transform duration-500 hover:-translate-y-1"
+                onMouseEnter={(e) => {
+                  const r = e.currentTarget.getBoundingClientRect();
+                  const vw = Math.max(1, window.innerWidth);
+                  const vh = Math.max(1, window.innerHeight);
+                  updateParticleEngineState({
+                    cardHoverActive: 1,
+                    cardHoverRect: [
+                      (r.left / vw) * 2 - 1,
+                      1 - (r.bottom / vh) * 2,
+                      (r.right / vw) * 2 - 1,
+                      1 - (r.top / vh) * 2,
+                    ],
+                  });
+                }}
+                onMouseLeave={() => {
+                  updateParticleEngineState({ cardHoverActive: 0 });
+                }}
+                className="group relative h-[380px] sm:h-[400px] flex flex-col justify-between p-7 overflow-hidden select-none transition-all duration-500 hover:-translate-y-1 hover:ring-1 hover:ring-[#176BFF]/55"
                 style={{
                   backgroundColor: "var(--carousel-card-bg)",
                   borderRadius: "var(--carousel-card-radius)",

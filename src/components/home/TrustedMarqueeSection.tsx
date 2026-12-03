@@ -24,8 +24,17 @@ export default function TrustedMarqueeSection() {
         </p>
       </div>
 
-      {/* Infinite Helox-Only Logo Marquee */}
+      {/* Infinite Helox-Only Logo Marquee with Subtle Connecting Line & Hover Illumination */}
       <div className="relative mt-12">
+        {/* Subtle horizontal electrical bus connecting partner logos */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 right-0 top-1/2 -translate-y-1/2 h-px bg-gradient-to-r from-transparent via-[#176BFF]/18 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/4 w-32 top-1/2 -translate-y-1/2 h-[1.5px] bg-gradient-to-r from-transparent via-[#176BFF]/55 to-transparent animate-pulse"
+        />
         <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-white to-transparent z-10" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-white to-transparent z-10" />
 
@@ -33,14 +42,19 @@ export default function TrustedMarqueeSection() {
           {HELOX_MARQUEE_SLOTS.map((slot) => (
             <div
               key={slot}
-              className="shrink-0 px-8 sm:px-12 py-3 flex items-center justify-center opacity-85 hover:opacity-100 transition-opacity"
+              className="group relative shrink-0 px-8 sm:px-12 py-3 flex flex-col items-center justify-center opacity-85 hover:opacity-100 transition-opacity"
             >
               <Image
                 src={COMPANY.logos.darkText}
                 alt="Helox Power"
                 width={150}
                 height={44}
-                className="h-9 sm:h-11 w-auto object-contain"
+                className="relative z-10 h-9 sm:h-11 w-auto object-contain"
+              />
+              {/* Subtle connecting path illumination on logo hover */}
+              <span
+                aria-hidden="true"
+                className="mt-2 h-[1.5px] w-0 bg-gradient-to-r from-transparent via-[#176BFF] to-transparent group-hover:w-full transition-all duration-500"
               />
             </div>
           ))}
