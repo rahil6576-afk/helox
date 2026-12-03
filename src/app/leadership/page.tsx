@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight, ShieldCheck, Cpu, Globe2, Users } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import MagneticButton from "@/components/MagneticButton";
+import LeadershipGrid from "@/components/LeadershipGrid";
 import { COMPANY } from "@/data/company";
 
 export const metadata: Metadata = {
@@ -10,41 +11,6 @@ export const metadata: Metadata = {
   description:
     "Meet the engineering, operations, and regional leadership guiding Helox Power Pvt. Ltd. across India.",
 };
-
-const LEADERSHIP_PILLARS = [
-  {
-    index: "01",
-    role: "Executive & Corporate Governance",
-    location: "Gandhinagar HQ, Gujarat",
-    icon: ShieldCheck,
-    summary:
-      "Directing long-term product strategy, BIS/grid compliance, partner ecosystems, and sustainable manufacturing standards from our Shreedhar Aurum headquarters.",
-  },
-  {
-    index: "02",
-    role: "Power Electronics & Telemetry R&D",
-    location: "Engineering Control Center",
-    icon: Cpu,
-    summary:
-      "Leading MPPT algorithm tuning, IP66 thermal-mechanical design, and real-time cloud telemetry diagnostics engineered for extreme Indian grid and ambient conditions.",
-  },
-  {
-    index: "03",
-    role: "Pan-India Field Service & Warranty",
-    location: "National Service Desk",
-    icon: Users,
-    summary:
-      "Overseeing 24/7 complaint intake, auto-ticketing, one-call remote resolution, rapid on-site field visits, and our 72-hour replacement commitment.",
-  },
-  {
-    index: "04",
-    role: "Regional & State Commercial Heads",
-    location: "West • North • Pan-India",
-    icon: Globe2,
-    summary:
-      "Driving residential, commercial, and industrial solar inverter adoption alongside EPC partners, distributors, and renewable energy expos nationwide.",
-  },
-];
 
 const GUIDING_PRINCIPLES = [
   {
@@ -118,49 +84,8 @@ export default function LeadershipPage() {
         </div>
       </section>
 
-      {/* Leadership Divisions */}
-      <section className="bg-[#EAF2FF]/40 text-[#080B12] py-16 sm:py-20 lg:py-28 border-b border-[#E5E9F0]">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <div className="max-w-2xl mb-12 space-y-3">
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#176BFF]">
-              ORGANIZATIONAL STRUCTURE
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl">
-              Four pillars driving every deployment.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {LEADERSHIP_PILLARS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.index}
-                  className="bg-white border border-[#E5E9F0] p-7 sm:p-9 space-y-5 hover:border-[#176BFF] transition-colors"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="h-11 w-11 border border-[#E5E9F0] bg-[#EAF2FF]/60 flex items-center justify-center text-[#176BFF]">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span className="font-mono text-xs text-[#7D8798]">{item.index}</span>
-                  </div>
-
-                  <div>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#176BFF]">
-                      {item.location}
-                    </span>
-                    <h3 className="font-serif text-2xl sm:text-3xl text-[#080B12] mt-1">
-                      {item.role}
-                    </h3>
-                  </div>
-
-                  <p className="text-sm text-[#7D8798] leading-relaxed">{item.summary}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* Leadership Grid with Interactive Helox Detail Cards */}
+      <LeadershipGrid />
 
       {/* Guiding Principles */}
       <section className="bg-[#080B12] text-white py-16 sm:py-20 lg:py-28">

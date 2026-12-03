@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import ProjectsMapSection from "@/components/home/ProjectsMapSection";
+import ProjectGallerySection from "@/components/ProjectGallerySection";
 
 export const metadata: Metadata = {
   title: "Projects & Regional Presence",
@@ -18,7 +19,8 @@ export default function ProjectsPage() {
         breadcrumb="PROJECTS"
         description="Inspect our verified engineering hub in Gandhinagar and regional single-phase and three-phase solar application architectures across India."
       />
-      <ProjectsMapSection />
+      <ProjectsMapSection theme="light" />
+      <ProjectGallerySection />
     </>
   );
 }

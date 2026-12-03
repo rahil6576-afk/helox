@@ -1,18 +1,12 @@
-import type { Metadata } from "next";
-import { Instrument_Serif, Inter_Tight, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter_Tight, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/components/LenisProvider";
 import Navbar from "@/components/Navbar";
+import ClosingSunriseSection from "@/components/home/ClosingSunriseSection";
 import Footer from "@/components/Footer";
-import WhatsAppFloater from "@/components/WhatsAppFloater";
-
-const instrumentSerif = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-instrument-serif",
-  display: "swap",
-});
+import GetInTouchModal from "@/components/GetInTouchModal";
+import PrecisionCursor from "@/components/PrecisionCursor";
 
 const interTight = Inter_Tight({
   subsets: ["latin"],
@@ -25,6 +19,12 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://heloxpower.com"),
@@ -65,14 +65,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${interTight.variable} ${geistMono.variable}`}
+      className={`${interTight.variable} ${geistMono.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-white text-[#080B12] font-sans antialiased">
         <LenisProvider>
           <Navbar />
           <main className="flex-1">{children}</main>
+          <ClosingSunriseSection />
           <Footer />
-          <WhatsAppFloater />
+          <GetInTouchModal />
+          <PrecisionCursor />
         </LenisProvider>
       </body>
     </html>

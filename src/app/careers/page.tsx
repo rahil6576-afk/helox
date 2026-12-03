@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import { CheckCircle2, ArrowUpRight } from "lucide-react";
+import { CheckCircle2, ArrowUpRight, ArrowRight } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import MagneticButton from "@/components/MagneticButton";
 import { CAREER_OPENINGS, COMPANY } from "@/data/company";
@@ -32,23 +31,36 @@ export default function CareersPage() {
             </div>
 
             <div className="divide-y divide-[#E5E9F0] border-t border-b border-[#E5E9F0]">
-              {CAREER_OPENINGS.map((job) => (
-                <div
-                  key={job.role}
-                  className="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                >
-                  <div className="flex items-center gap-4">
-                    <div className="relative h-16 w-16 shrink-0 overflow-hidden border border-[#E5E9F0] bg-[#EAF2FF]/40">
-                      <Image
-                        src={job.image}
-                        alt={job.role}
-                        fill
-                        sizes="64px"
-                        className="object-cover"
-                      />
-                    </div>
+              {CAREER_OPENINGS.map((job) => {
+                const isSelected = selectedRole === job.role;
+                return (
+                  <div
+                    key={job.role}
+                    onClick={() => {
+                      setSelectedRole(job.role);
+                      setSubmitted(false);
+                    }}
+                    className={`py-6 px-4 -mx-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer transition-all duration-300 border-l-4 ${
+                      isSelected
+                        ? "bg-[#EAF2FF]/80 border-l-[#176BFF]"
+                        : "border-l-transparent hover:bg-[#F8FAFC]"
+                    }`}
+                  >
                     <div>
-                      <h3 className="font-serif text-2xl text-[#080B12]">{job.role}</h3>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <h3
+                          className={`font-serif text-2xl transition-colors ${
+                            isSelected ? "text-[#176BFF] font-semibold" : "text-[#080B12]"
+                          }`}
+                        >
+                          {job.role}
+                        </h3>
+                        {isSelected && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#176BFF] text-white px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em]">
+                            SELECTED FOR FORM <ArrowRight className="w-3 h-3" />
+                          </span>
+                        )}
+                      </div>
                       <div className="flex flex-wrap gap-3 mt-1.5 font-mono text-xs text-[#7D8798]">
                         <span>Candidates: {job.positions}</span>
                         <span>•</span>
@@ -57,33 +69,37 @@ export default function CareersPage() {
                         <span>{job.location}</span>
                       </div>
                     </div>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedRole(job.role);
+                        setSubmitted(false);
+                      }}
+                      className={`hx-pill-effect shrink-0 rounded-full px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] border transition-colors ${
+                        isSelected
+                          ? "[--hx-pill-fill:#080B12] bg-[#176BFF] text-white border-[#176BFF]"
+                          : "[--hx-pill-fill:#176BFF] border-[#E5E9F0] bg-white text-[#080B12] hover:text-white hover:border-[#176BFF]"
+                      }`}
+                    >
+                      {isSelected ? "APPLYING NOW" : "APPLY NOW"}
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedRole(job.role);
-                      setSubmitted(false);
-                    }}
-                    className={`shrink-0 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] border transition-colors ${
-                      selectedRole === job.role
-                        ? "bg-[#176BFF] text-white border-[#176BFF]"
-                        : "border-[#E5E9F0] text-[#080B12] hover:border-[#176BFF]"
-                    }`}
-                  >
-                    APPLY NOW
-                  </button>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="border border-[#E5E9F0] p-8 bg-[#EAF2FF]/35 sticky top-28 space-y-6">
-              <div>
+            <div className="border-2 border-[#176BFF]/30 p-8 bg-[#EAF2FF]/45 sticky top-28 space-y-6 shadow-[0_20px_50px_-24px_rgba(23,107,255,0.25)]">
+              <div className="space-y-2">
                 <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#176BFF]">
                   APPLICATION FORM
                 </span>
-                <h3 className="font-serif text-3xl mt-1">Apply for {selectedRole}</h3>
+                <h3 className="font-serif text-3xl text-[#080B12]">Apply for Designation</h3>
+                <div className="inline-flex items-center gap-2 rounded-full bg-[#176BFF] text-white px-4 py-1.5 text-xs font-mono uppercase tracking-[0.12em]">
+                  {selectedRole}
+                </div>
               </div>
 
               {submitted ? (
@@ -115,19 +131,19 @@ export default function CareersPage() {
                     type="text"
                     required
                     placeholder="Full Name *"
-                    className="w-full border border-[#E5E9F0] bg-white px-4 py-3 text-sm focus:outline-none focus:border-[#176BFF]"
+                    className="w-full border border-[#E5E9F0] bg-white px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#176BFF]"
                   />
                   <input
                     type="email"
                     required
                     placeholder="Email Address *"
-                    className="w-full border border-[#E5E9F0] bg-white px-4 py-3 text-sm focus:outline-none focus:border-[#176BFF]"
+                    className="w-full border border-[#E5E9F0] bg-white px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#176BFF]"
                   />
                   <input
                     type="tel"
                     required
                     placeholder="Phone Number *"
-                    className="w-full border border-[#E5E9F0] bg-white px-4 py-3 text-sm focus:outline-none focus:border-[#176BFF]"
+                    className="w-full border border-[#E5E9F0] bg-white px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#176BFF]"
                   />
                   <div>
                     <label className="block font-mono text-[10px] uppercase tracking-wider text-[#7D8798] mb-1.5">

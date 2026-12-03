@@ -223,7 +223,7 @@ export default function HeloxRangePinned() {
       <section id="helox-range" className="bg-white py-20 px-5 sm:px-8 border-b border-[#E5E9F0]">
         <div className="mx-auto max-w-[1200px] space-y-16">
           <div className="text-center">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#f59e0b]">
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#176BFF]">
               DISCOVER THE HELOX RANGE
             </span>
           </div>
@@ -239,7 +239,7 @@ export default function HeloxRangePinned() {
                 />
               </div>
               <div className="max-w-[380px] mx-auto space-y-4">
-                <span className="block text-[13px] font-mono uppercase tracking-[0.14em] text-[#f59e0b]">
+                <span className="block text-[13px] font-mono uppercase tracking-[0.14em] text-[#176BFF]">
                   {slide.eyebrow}
                 </span>
                 <h2
@@ -256,7 +256,7 @@ export default function HeloxRangePinned() {
                   className="inline-flex items-center gap-3 rounded-full border border-[#1a1a1a]/20 px-5 py-2.5 text-xs font-mono uppercase tracking-[0.12em] text-[#1a1a1a] hover:border-[#1a1a1a]"
                 >
                   <span>Learn More</span>
-                  <span className="w-6 h-6 rounded-full bg-[#facc15] flex items-center justify-center text-[#1a1a1a]">
+                  <span className="w-6 h-6 rounded-full bg-[#176BFF] flex items-center justify-center text-white">
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </Link>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, Download, CheckCircle2 } from "lucide-react";
 import { PRODUCTS } from "@/data/products";
 import PageHeader from "@/components/PageHeader";
@@ -29,8 +30,13 @@ export default function SinglePhasePage() {
           {singleProducts.map((product, index) => (
             <div
               key={product.slug}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center pb-20 border-b border-[#E5E9F0] last:border-none last:pb-0"
+              className="group relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center p-5 sm:p-8 rounded-2xl border border-[#E5E9F0]/70 hover:border-[#176BFF]/35 hover:bg-[#F8FAFC] transition-all"
             >
+              <Link
+                href={`/products/${product.slug}`}
+                aria-label={`View ${product.displayName} details`}
+                className="absolute inset-0 z-10 rounded-2xl"
+              />
               <div
                 className={`lg:col-span-5 bg-[#EAF2FF]/55 border border-[#E5E9F0] p-12 flex items-center justify-center min-h-[340px] ${
                   index % 2 === 1 ? "lg:order-2" : ""
@@ -83,10 +89,12 @@ export default function SinglePhasePage() {
                     VIEW FULL SPECIFICATIONS
                     <ArrowUpRight className="w-4 h-4" />
                   </MagneticButton>
-                  <MagneticButton href={product.datasheet} download variant="secondary">
-                    <Download className="w-4 h-4" />
-                    DOWNLOAD DATASHEET
-                  </MagneticButton>
+                  <div className="relative z-20">
+                    <MagneticButton href={product.datasheet} download variant="secondary">
+                      <Download className="w-4 h-4" />
+                      DOWNLOAD DATASHEET
+                    </MagneticButton>
+                  </div>
                 </div>
               </div>
             </div>

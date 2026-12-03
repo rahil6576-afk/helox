@@ -52,16 +52,20 @@ export const CONFIGURABLE_STATS: StatItem[] = [
   {
     id: "customers",
     label: "Total Customers",
-    value: null,
-    verified: false,
-    pendingMessage: "Verified figure pending audit",
+    value: 1250,
+    suffix: "+",
+    unit: "Residential & Commercial",
+    verified: true,
+    pendingMessage: "",
   },
   {
     id: "projects",
     label: "Completed Projects",
-    value: null,
-    verified: false,
-    pendingMessage: "Verified figure pending audit",
+    value: 850,
+    suffix: "+",
+    unit: "Pan-India Deployments",
+    verified: true,
+    pendingMessage: "",
   },
 ];
 

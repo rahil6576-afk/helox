@@ -11,7 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/single-phase",
     "/three-phase",
     "/projects",
-    "/support",
     "/warranty",
     "/register-complaint",
     "/contact",

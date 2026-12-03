@@ -48,8 +48,8 @@ const SECTORS = [
     copy: "From 24/7 complaint registration and automatic ticket generation to one-call remote diagnostics, field engineering visits, and 72-hour replacement terms—our service architecture protects every installation.",
     specs: ["24/7 Intake", "Remote Telemetry", "72-Hour Replacement Terms"],
     image: "/assets/scenes/engineering-control.jpg",
-    href: "/support",
-    cta: "EXPLORE SUPPORT",
+    href: "/register-complaint",
+    cta: "REGISTER COMPLAINT",
   },
 ];
 

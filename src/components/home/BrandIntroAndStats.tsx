@@ -1,14 +1,235 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { ensureGsap, gsap, prefersReducedMotion } from "@/lib/gsap";
 import { CONFIGURABLE_STATS } from "@/data/company";
 import MagneticButton from "@/components/MagneticButton";
 
+function BenchmarkIllustration({
+  id,
+  active,
+  delayMs,
+}: {
+  id: string;
+  active: boolean;
+  delayMs: number;
+}) {
+  const strokeDelay = `${delayMs + 420}ms`;
+
+  if (id === "inverter-models") {
+    // Technical line illustration of a solar inverter
+    return (
+      <svg viewBox="0 0 40 40" className="w-9 h-9" fill="none" aria-hidden="true">
+        <rect
+          x="8"
+          y="6"
+          width="24"
+          height="26"
+          rx="2.5"
+          stroke="#347BEA"
+          strokeWidth="1.35"
+          pathLength={100}
+          className={active ? "hx-energy-stroke" : "opacity-0"}
+          style={{ animationDelay: strokeDelay }}
+        />
+        <rect
+          x="13"
+          y="11"
+          width="14"
+          height="7"
+          rx="1"
+          stroke="#347BEA"
+          strokeWidth="1.2"
+          pathLength={100}
+          className={active ? "hx-energy-stroke" : "opacity-0"}
+          style={{ animationDelay: strokeDelay }}
+        />
+        <path
+          d="M15 24 L21 24 M15 27 L25 27 M14 32 L14 36 M26 32 L26 36"
+          stroke="#347BEA"
+          strokeWidth="1.3"
+          strokeLinecap="round"
+          pathLength={100}
+          className={active ? "hx-energy-stroke" : "opacity-0"}
+          style={{ animationDelay: strokeDelay }}
+        />
+      </svg>
+    );
+  }
+
+  if (id === "peak-efficiency") {
+    // Circular efficiency gauge with 98.5% SVG progress ring
+    return (
+      <svg viewBox="0 0 40 40" className="w-9 h-9" fill="none" aria-hidden="true">
+        <circle
+          cx="20"
+          cy="20"
+          r="15"
+          stroke="#E5E9F0"
+          strokeWidth="2.2"
+        />
+        <circle
+          cx="20"
+          cy="20"
+          r="15"
+          stroke="#347BEA"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          pathLength={100}
+          transform="rotate(-90 20 20)"
+          className={active ? "hx-energy-ring" : "opacity-0"}
+          style={{ animationDelay: strokeDelay }}
+        />
+        <path
+          d="M21.5 13.5 L17 20.5 H20.5 L18.5 26.5 L23 19.5 H19.5 Z"
+          stroke="#347BEA"
+          strokeWidth="1.2"
+          strokeLinejoin="round"
+          pathLength={100}
+          className={active ? "hx-energy-stroke" : "opacity-0"}
+          style={{ animationDelay: strokeDelay }}
+        />
+      </svg>
+    );
+  }
+
+  if (id === "customers") {
+    // Connected customer network icon
+    return (
+      <svg viewBox="0 0 40 40" className="w-9 h-9" fill="none" aria-hidden="true">
+        <path
+          d="M20 14 L10 28 M20 14 L30 28 M10 28 L30 28"
+          stroke="#347BEA"
+          strokeWidth="1.2"
+          pathLength={100}
+          className={active ? "hx-energy-stroke" : "opacity-0"}
+          style={{ animationDelay: strokeDelay }}
+        />
+        <circle
+          cx="20"
+          cy="11"
+          r="3.5"
+          fill="#FFFFFF"
+          stroke="#347BEA"
+          strokeWidth="1.35"
+          pathLength={100}
+          className={active ? "hx-energy-stroke" : "opacity-0"}
+          style={{ animationDelay: strokeDelay }}
+        />
+        <circle
+          cx="10"
+          cy="29"
+          r="3.5"
+          fill="#FFFFFF"
+          stroke="#347BEA"
+          strokeWidth="1.35"
+          pathLength={100}
+          className={active ? "hx-energy-stroke" : "opacity-0"}
+          style={{ animationDelay: strokeDelay }}
+        />
+        <circle
+          cx="30"
+          cy="29"
+          r="3.5"
+          fill="#FFFFFF"
+          stroke="#347BEA"
+          strokeWidth="1.35"
+          pathLength={100}
+          className={active ? "hx-energy-stroke" : "opacity-0"}
+          style={{ animationDelay: strokeDelay }}
+        />
+      </svg>
+    );
+  }
+
+  // Completed Projects: Solar installation illustration
+  return (
+    <svg viewBox="0 0 40 40" className="w-9 h-9" fill="none" aria-hidden="true">
+      <circle
+        cx="29"
+        cy="10"
+        r="3.2"
+        stroke="#347BEA"
+        strokeWidth="1.3"
+        pathLength={100}
+        className={active ? "hx-energy-stroke" : "opacity-0"}
+        style={{ animationDelay: strokeDelay }}
+      />
+      <path
+        d="M8 29 L13 17 H30 L25 29 Z"
+        stroke="#347BEA"
+        strokeWidth="1.35"
+        strokeLinejoin="round"
+        pathLength={100}
+        className={active ? "hx-energy-stroke" : "opacity-0"}
+        style={{ animationDelay: strokeDelay }}
+      />
+      <path
+        d="M10.5 23 H27.5 M19 17 L16 29 M24 17 L21 29 M14 33 H24"
+        stroke="#347BEA"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        pathLength={100}
+        className={active ? "hx-energy-stroke" : "opacity-0"}
+        style={{ animationDelay: strokeDelay }}
+      />
+    </svg>
+  );
+}
+
+function AnimatedStatNumber({
+  value,
+  active,
+  delayMs = 0,
+}: {
+  value: string | number;
+  active: boolean;
+  delayMs?: number;
+}) {
+  const raw = String(value);
+  const numericTarget = Number.parseFloat(raw.replace(/[^0-9.]/g, ""));
+  const decimals = raw.includes(".") ? raw.split(".")[1]?.length ?? 0 : 0;
+  const [display, setDisplay] = useState(raw);
+
+  useEffect(() => {
+    if (!active || Number.isNaN(numericTarget) || prefersReducedMotion()) {
+      return;
+    }
+
+    let rafId = 0;
+    const duration = 1100;
+    const startAt = performance.now() + delayMs;
+
+    const tick = (now: number) => {
+      if (now < startAt) {
+        setDisplay(decimals > 0 ? (0).toFixed(decimals) : "0");
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+      const progress = Math.min(1, (now - startAt) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = numericTarget * eased;
+      setDisplay(decimals > 0 ? current.toFixed(decimals) : Math.round(current).toString());
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        setDisplay(raw);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [active, numericTarget, decimals, delayMs, raw]);
+
+  return <>{active ? display : decimals > 0 ? (0).toFixed(decimals) : "0"}</>;
+}
+
 export default function BrandIntroAndStats() {
   const sectionRef = useRef<HTMLElement>(null);
+  const benchmarksRef = useRef<HTMLDivElement>(null);
+  const [benchmarksVisible, setBenchmarksVisible] = useState(false);
 
   useEffect(() => {
     ensureGsap();
@@ -27,31 +248,34 @@ export default function BrandIntroAndStats() {
           once: true,
         },
       });
-
-      // Count-up animation ONLY once when stats enter viewport
-      const counters = document.querySelectorAll<HTMLElement>("[data-count-target]");
-      counters.forEach((el) => {
-        const target = parseFloat(el.dataset.countTarget || "0");
-        const decimals = target % 1 !== 0 ? 1 : 0;
-        const obj = { val: 0 };
-
-        gsap.to(obj, {
-          val: target,
-          duration: 1.6,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 88%",
-            once: true,
-          },
-          onUpdate: () => {
-            el.textContent = obj.val.toFixed(decimals);
-          },
-        });
-      });
     }, sectionRef);
 
     return () => ctx.revert();
+  }, []);
+
+  // Intersection Observer for Blue Energy Formation Animation
+  useEffect(() => {
+    if (prefersReducedMotion()) {
+      const raf = requestAnimationFrame(() => setBenchmarksVisible(true));
+      return () => cancelAnimationFrame(raf);
+    }
+
+    const target = benchmarksRef.current;
+    if (!target) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setBenchmarksVisible(true);
+        } else if (entry.boundingClientRect.top > window.innerHeight) {
+          setBenchmarksVisible(false);
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(target);
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -62,7 +286,7 @@ export default function BrandIntroAndStats() {
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Asymmetric Editorial Brand Introduction */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="relative z-20 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left: Large Installation Image + Overlapping Supporting Inverter Image */}
           <div className="lg:col-span-6 relative">
             <div className="intro-reveal relative aspect-[4/3] w-full overflow-hidden border border-[#E5E9F0] bg-[#EAF2FF]">
@@ -145,9 +369,9 @@ export default function BrandIntroAndStats() {
           </div>
         </div>
 
-        {/* Animated Statistics Row (Configurable & Verified-Only) */}
+        {/* Blue Energy Formation Benchmarks Row */}
         <div className="mt-24 lg:mt-32 pt-12 border-t border-[#E5E9F0]">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div className="relative z-20 flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
               <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#176BFF]">
                 VERIFIED TELEMETRY &amp; SCALE
@@ -161,40 +385,94 @@ export default function BrandIntroAndStats() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#E5E9F0] divide-y sm:divide-y-0 sm:divide-x divide-[#E5E9F0]">
-            {CONFIGURABLE_STATS.map((stat) => (
-              <div key={stat.id} className="p-7 lg:p-9 bg-white flex flex-col justify-between min-h-[176px]">
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7D8798]">
-                  {stat.label}
-                </span>
+          <div ref={benchmarksRef} className="relative z-20 overflow-hidden bg-white">
+            {/* Horizontal Electric-Blue Scanning Beam */}
+            {benchmarksVisible && (
+              <div
+                aria-hidden="true"
+                className="hx-scan-beam pointer-events-none absolute inset-y-0 left-0 w-24 z-20 bg-gradient-to-r from-transparent via-[#347BEA]/20 to-transparent border-r border-[#347BEA]"
+              />
+            )}
 
-                {stat.verified && stat.value !== null ? (
-                  <div className="mt-6">
-                    <div className="flex items-baseline gap-1">
-                      <span
-                        data-count-target={stat.value}
-                        className="font-serif text-5xl lg:text-6xl text-[#080B12] tabular-nums"
-                      >
-                        0
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#E5E9F0] border border-[#E5E9F0]">
+              {CONFIGURABLE_STATS.map((stat, idx) => {
+                const delayMs = idx * 200;
+                return (
+                  <div
+                    key={stat.id}
+                    className="relative p-7 lg:p-9 bg-white flex flex-col justify-between min-h-[176px]"
+                  >
+                    {/* Animated Blue Border-Drawing SVG Overlay */}
+                    <svg
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 w-full h-full"
+                      preserveAspectRatio="none"
+                    >
+                      <rect
+                        x="0.5"
+                        y="0.5"
+                        width="calc(100% - 1px)"
+                        height="calc(100% - 1px)"
+                        fill="none"
+                        strokeWidth="1.5"
+                        pathLength={100}
+                        className={benchmarksVisible ? "hx-energy-border" : "opacity-0"}
+                        style={{ animationDelay: `${delayMs}ms` }}
+                      />
+                    </svg>
+
+                    <div className="relative z-10 flex items-start justify-between gap-3">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7D8798]">
+                        {stat.label}
                       </span>
-                      {stat.suffix && (
-                        <span className="font-serif text-3xl text-[#176BFF]">{stat.suffix}</span>
-                      )}
+                      <BenchmarkIllustration
+                        id={stat.id}
+                        active={benchmarksVisible}
+                        delayMs={delayMs}
+                      />
                     </div>
-                    {stat.unit && (
-                      <p className="font-mono text-[11px] text-[#7D8798] mt-2">{stat.unit}</p>
+
+                    {stat.verified && stat.value !== null ? (
+                      <div
+                        className={`relative z-10 mt-6 ${
+                          benchmarksVisible ? "hx-energy-stat" : "opacity-0"
+                        }`}
+                        style={{ animationDelay: `${delayMs + 520}ms` }}
+                      >
+                        <div className="flex items-baseline gap-1">
+                          <span className="font-serif text-5xl lg:text-6xl text-[#080B12] tabular-nums">
+                            <AnimatedStatNumber
+                              value={stat.value}
+                              active={benchmarksVisible}
+                              delayMs={delayMs + 300}
+                            />
+                          </span>
+                          {stat.suffix && (
+                            <span className="font-serif text-3xl text-[#347BEA]">
+                              {stat.suffix}
+                            </span>
+                          )}
+                        </div>
+                        {stat.unit && (
+                          <p className="font-mono text-[11px] text-[#7D8798] mt-2">
+                            {stat.unit}
+                          </p>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="relative z-10 mt-6 space-y-2">
+                        <span className="inline-block px-2.5 py-1 bg-[#EAF2FF] text-[#176BFF] font-mono text-[10px] uppercase tracking-[0.14em]">
+                          CONFIGURABLE PLACEHOLDER
+                        </span>
+                        <p className="font-mono text-xs text-[#7D8798]">
+                          {stat.pendingMessage}
+                        </p>
+                      </div>
                     )}
                   </div>
-                ) : (
-                  <div className="mt-6 space-y-2">
-                    <span className="inline-block px-2.5 py-1 bg-[#EAF2FF] text-[#176BFF] font-mono text-[10px] uppercase tracking-[0.14em]">
-                      CONFIGURABLE PLACEHOLDER
-                    </span>
-                    <p className="font-mono text-xs text-[#7D8798]">{stat.pendingMessage}</p>
-                  </div>
-                )}
-              </div>
-            ))}
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

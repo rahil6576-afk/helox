@@ -141,14 +141,6 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link
-                  href="/support"
-                  className="text-white/75 hover:text-[#176BFF] transition-colors"
-                >
-                  After-Sales Services
-                </Link>
-              </li>
-              <li>
-                <Link
                   href="/warranty"
                   className="text-white/75 hover:text-[#176BFF] transition-colors"
                 >

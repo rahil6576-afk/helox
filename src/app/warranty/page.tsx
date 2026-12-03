@@ -21,7 +21,17 @@ export default function WarrantyPage() {
         description="Transparent coverage for material factory defects, efficiency guarantees, replacement components, and authorized service labour."
       />
 
-      <section className="bg-white text-[#080B12] py-20 lg:py-28">
+      <section className="bg-white text-[#080B12] py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 mb-12 flex flex-wrap items-center justify-center gap-4">
+          <MagneticButton href="/register-complaint" variant="primary">
+            REGISTER A WARRANTY CLAIM
+            <ArrowUpRight className="w-4 h-4" />
+          </MagneticButton>
+          <MagneticButton href="/contact" variant="secondary">
+            CONTACT SUPPORT DESK
+          </MagneticButton>
+        </div>
+
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* What Warranty Covers */}
           <div className="border border-[#E5E9F0] p-8 sm:p-10 space-y-6">
@@ -72,16 +82,6 @@ export default function WarrantyPage() {
               ))}
             </div>
           </div>
-        </div>
-
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 mt-12 flex flex-wrap gap-4">
-          <MagneticButton href="/register-complaint" variant="primary">
-            REGISTER A WARRANTY CLAIM
-            <ArrowUpRight className="w-4 h-4" />
-          </MagneticButton>
-          <MagneticButton href="/support" variant="secondary">
-            BACK TO SUPPORT
-          </MagneticButton>
         </div>
       </section>
     </>

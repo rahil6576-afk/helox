@@ -505,7 +505,7 @@ export default function LayeredHero() {
                 btnRefs.current[0] = el;
               }}
               href="/single-phase"
-              className="hero-prehide-btn rounded-full bg-white text-[#1a1a1a] hover:bg-[#EAF2FF] px-7 py-3.5 text-xs font-mono uppercase tracking-[0.14em] transition-colors shadow-lg"
+              className="hero-prehide-btn hx-pill-effect [--hx-pill-fill:#176BFF] rounded-full bg-white text-[#1a1a1a] hover:text-white px-7 py-3.5 text-xs font-mono uppercase tracking-[0.14em] transition-colors shadow-lg"
             >
               Explore Products
             </Link>
@@ -514,7 +514,7 @@ export default function LayeredHero() {
                 btnRefs.current[1] = el;
               }}
               href="#helox-range"
-              className="hero-prehide-btn rounded-full border border-white/80 text-white hover:bg-white/10 px-7 py-3.5 text-xs font-mono uppercase tracking-[0.14em] transition-colors backdrop-blur-sm"
+              className="hero-prehide-btn hx-pill-effect [--hx-pill-fill:#176BFF] rounded-full border border-white/80 text-white hover:border-[#176BFF] px-7 py-3.5 text-xs font-mono uppercase tracking-[0.14em] transition-colors backdrop-blur-sm"
             >
               Discover Helox
             </Link>

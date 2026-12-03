@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
+import { Quote, Star } from "lucide-react";
 import { prefersReducedMotion } from "@/lib/gsap";
 
 interface ReviewItem {
@@ -78,7 +78,7 @@ export default function ReviewsCarouselSection() {
   const dragStartX = useRef(0);
   const dragStartScroll = useRef(0);
 
-  // Continuous 60fps marquee loop with seamless wrap-around
+  // Continuous 60fps marquee loop; pauses cleanly when hovered or dragged
   useEffect(() => {
     if (prefersReducedMotion()) return;
     let rafId = 0;
@@ -105,19 +105,6 @@ export default function ReviewsCarouselSection() {
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
   }, [isPaused]);
-
-  const stepByCard = (direction: -1 | 1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const halfWidth = el.scrollWidth / 2;
-    const step = 450;
-    if (direction === -1 && el.scrollLeft < step) {
-      el.scrollLeft += halfWidth;
-    } else if (direction === 1 && el.scrollLeft + step >= halfWidth) {
-      el.scrollLeft -= halfWidth;
-    }
-    el.scrollBy({ left: direction * step, behavior: "smooth" });
-  };
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     const el = trackRef.current;
@@ -160,40 +147,20 @@ export default function ReviewsCarouselSection() {
   return (
     <section className="bg-[#EAF2FF]/45 text-[#080B12] py-20 sm:py-24 lg:py-32 border-b border-[#E5E9F0] overflow-hidden">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        {/* Header + Manual Step Controls */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#E5E9F0]">
+        <div className="pb-10 border-b border-[#E5E9F0]">
           <div className="space-y-3 max-w-2xl">
             <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#176BFF]">
               [09] CLIENT &amp; PARTNER REVIEWS
             </span>
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.03] tracking-[-0.02em]">
+            <h2 className="font-sans text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.03] tracking-[-0.02em]">
               Trusted across{" "}
               <span className="italic text-[#101B32]">Indian rooftops.</span>
             </h2>
           </div>
-
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              aria-label="Previous review"
-              onClick={() => stepByCard(-1)}
-              className="h-11 w-11 rounded-full border border-[#E5E9F0] bg-white text-[#080B12] flex items-center justify-center hover:border-[#176BFF] hover:text-[#176BFF] transition-colors"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              type="button"
-              aria-label="Next review"
-              onClick={() => stepByCard(1)}
-              className="h-11 w-11 rounded-full border border-[#E5E9F0] bg-white text-[#080B12] flex items-center justify-center hover:border-[#176BFF] hover:text-[#176BFF] transition-colors"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
         </div>
       </div>
 
-      {/* Full-Bleed Continuous Infinite Marquee Track (also draggable) */}
+      {/* Full-Bleed Continuous Infinite Marquee Track (pauses on hover) */}
       <div
         ref={trackRef}
         onMouseEnter={() => setIsPaused(true)}
@@ -207,6 +174,8 @@ export default function ReviewsCarouselSection() {
         {LOOP_REVIEWS.map((review, idx) => (
           <article
             key={`${review.id}-${idx}`}
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
             className="shrink-0 w-[84vw] sm:w-[400px] lg:w-[440px] bg-white border border-[#E5E9F0] p-7 sm:p-8 flex flex-col justify-between gap-6 hover:border-[#176BFF] transition-colors shadow-[0_16px_40px_-24px_rgba(8,11,18,0.14)]"
           >
             <div className="space-y-5">
@@ -233,7 +202,9 @@ export default function ReviewsCarouselSection() {
             </div>
 
             <div className="pt-5 border-t border-[#E5E9F0]">
-              <h3 className="font-serif text-xl text-[#080B12]">{review.name}</h3>
+              <h3 className="font-sans text-xl font-medium text-[#080B12]">
+                {review.name}
+              </h3>
               <p className="font-mono text-[11px] text-[#7D8798] mt-0.5">
                 {review.role} • {review.location}
               </p>

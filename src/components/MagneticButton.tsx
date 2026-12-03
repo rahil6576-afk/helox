@@ -55,14 +55,14 @@ export default function MagneticButton({
   };
 
   const baseStyles =
-    "inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-xs font-mono uppercase tracking-[0.14em] transition-all duration-300 select-none whitespace-nowrap";
+    "inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-xs font-mono uppercase tracking-[0.14em] transition-all duration-300 select-none whitespace-nowrap";
 
   const variants = {
     primary:
-      "bg-[#176BFF] text-white hover:bg-[#0D54D4] shadow-[0_10px_30px_-10px_rgba(23,107,255,0.55)]",
+      "hx-pill-effect [--hx-pill-fill:#080B12] bg-[#176BFF] text-white shadow-[0_10px_30px_-10px_rgba(23,107,255,0.55)]",
     secondary:
-      "border border-[#E5E9F0] bg-white text-[#080B12] hover:border-[#176BFF] hover:text-[#176BFF]",
-    dark: "border border-white/20 bg-white/5 text-white backdrop-blur-sm hover:border-[#176BFF] hover:bg-[#176BFF]",
+      "hx-pill-effect [--hx-pill-fill:#176BFF] border border-[#E5E9F0] bg-white text-[#080B12] hover:border-[#176BFF] hover:text-white shadow-[0_8px_24px_-12px_rgba(8,11,18,0.16)]",
+    dark: "hx-pill-effect [--hx-pill-fill:#176BFF] border border-white/20 bg-white/5 text-white backdrop-blur-sm hover:border-[#176BFF]",
     ghost: "text-[#080B12] hover:text-[#176BFF] px-0 py-2",
   };
 

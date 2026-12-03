@@ -4,9 +4,10 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
+import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import { COMPANY } from "@/data/company";
 import { ensureGsap, gsap, prefersReducedMotion } from "@/lib/gsap";
+import { openGetInTouchModal } from "@/components/GetInTouchModal";
 
 const NAV_ITEMS = [
   { label: "Home", href: "/" },
@@ -27,9 +28,8 @@ const NAV_ITEMS = [
   { label: "Blog", href: "/blog" },
   {
     label: "Support",
-    href: "/support",
+    href: "/warranty",
     children: [
-      { label: "After-Sales Support", href: "/support", sub: "5-Step Journey" },
       { label: "Warranty Policy", href: "/warranty", sub: "Up to 10 Years" },
       { label: "Register Complaint", href: "/register-complaint", sub: "24/7 Intake" },
     ],
@@ -44,14 +44,14 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
-  const isHeroRoute = pathname === "/";
+  const isHeroRoute = true;
 
   useEffect(() => {
     const onScroll = () => {
       if (pathname === "/") {
         setScrolled(window.scrollY > window.innerHeight * 0.82);
       } else {
-        setScrolled(window.scrollY > 40);
+        setScrolled(window.scrollY > window.innerHeight * 0.42);
       }
     };
     onScroll();
@@ -209,15 +209,16 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Right: Electric Blue Pill CTA + Mobile Toggle */}
+        {/* Right: White Pill CTA + Mobile Toggle */}
         <div className="flex items-center gap-3">
-          <Link
-            href="/contact"
-            className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#176BFF] hover:bg-[#1057D6] text-white px-5 py-2.5 text-[11px] font-mono uppercase tracking-[0.14em] transition-colors shadow-[0_8px_20px_-8px_rgba(23,107,255,0.55)]"
+          <button
+            type="button"
+            onClick={openGetInTouchModal}
+            className="hx-pill-effect [--hx-pill-fill:#176BFF] hidden sm:inline-flex items-center gap-2.5 rounded-full bg-white text-[#080B12] hover:text-white hover:border-[#176BFF] border border-[#E5E9F0] px-6 py-2.5 text-sm font-medium transition-all duration-300 shadow-[0_8px_24px_-6px_rgba(8,11,18,0.2)]"
           >
-            GET IN TOUCH
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </Link>
+            <span>Get in Touch</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
 
           <button
             type="button"
@@ -265,13 +266,17 @@ export default function Navbar() {
               )}
             </div>
           ))}
-          <Link
-            href="/contact"
-            className="flex items-center justify-center gap-2 w-full rounded-full bg-[#d93829] text-white py-3.5 font-mono text-xs uppercase tracking-[0.15em]"
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              openGetInTouchModal();
+            }}
+            className="flex items-center justify-center gap-2.5 w-full rounded-full bg-white text-[#080B12] border border-[#E5E9F0] py-3.5 text-sm font-medium shadow-sm"
           >
-            GET IN TOUCH
-            <ArrowUpRight className="w-4 h-4" />
-          </Link>
+            <span>Get in Touch</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
         </div>
       )}
     </header>
