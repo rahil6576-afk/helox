@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
-import { ArrowUpRight, Download, Eye, FileText, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { CheckCircle2, Download, Eye, FileText, X } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import { COMPANY } from "@/data/company";
 
@@ -14,6 +13,8 @@ interface FinancialDocument {
   category: string;
   status: string;
   summary: string;
+  pdfUrl?: string;
+  fileName?: string;
 }
 
 interface FinancialGroup {
@@ -47,6 +48,8 @@ const FINANCIAL_GROUPS: FinancialGroup[] = [
         status: "Published Record",
         summary:
           "Statutory annual report detailing board governance, inverter product expansion, and audited financial statements for FY 2023–24.",
+        pdfUrl: "/documents/Annual_Report_FY_2023-24.pdf",
+        fileName: "Annual_Report_FY_2023-24.pdf",
       },
       {
         id: "ar-2022-23",
@@ -73,6 +76,8 @@ const FINANCIAL_GROUPS: FinancialGroup[] = [
         status: "Audited Standalone",
         summary:
           "Audited standalone balance sheet, statement of profit and loss, and cash flow statements for FY 2024–25.",
+        pdfUrl: "/documents/Financials_Standalone_FY_24-25.pdf",
+        fileName: "Financials_Standalone_FY_24-25.pdf",
       },
       {
         id: "standalone-2023-24",
@@ -83,6 +88,8 @@ const FINANCIAL_GROUPS: FinancialGroup[] = [
         status: "Audited Standalone",
         summary:
           "Audited standalone balance sheet, statement of profit and loss, and cash flow statements for FY 2023–24.",
+        pdfUrl: "/documents/Financials_Standalone_FY_23-24.pdf",
+        fileName: "Financials_Standalone_FY_23-24.pdf",
       },
       {
         id: "consolidated-2024-25",
@@ -93,6 +100,8 @@ const FINANCIAL_GROUPS: FinancialGroup[] = [
         status: "Audited Consolidated",
         summary:
           "Audited consolidated financial statements and accompanying notes for Helox Power Pvt. Ltd. for FY 2024–25.",
+        pdfUrl: "/documents/Financials_Consolidated_FY_24-25.pdf",
+        fileName: "Financials_Consolidated_FY_24-25.pdf",
       },
     ],
   },
@@ -117,16 +126,29 @@ const FINANCIAL_GROUPS: FinancialGroup[] = [
 ];
 
 export default function FinancialInformationPage() {
-  const [previewDoc, setPreviewDoc] = useState<FinancialDocument | null>(null);
+  const [downloadNotice, setDownloadNotice] = useState<{
+    title: string;
+    fileName: string;
+  } | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    if (!previewDoc) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setPreviewDoc(null);
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [previewDoc]);
+  }, []);
+
+  const handleDownload = (doc: FinancialDocument) => {
+    if (!doc.pdfUrl) return;
+    if (timerRef.current) clearTimeout(timerRef.current);
+    setDownloadNotice({
+      title: doc.title,
+      fileName: doc.fileName ?? `${doc.title}.pdf`,
+    });
+    timerRef.current = setTimeout(() => {
+      setDownloadNotice(null);
+    }, 4500);
+  };
 
   return (
     <>
@@ -190,23 +212,53 @@ export default function FinancialInformationPage() {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-3 sm:shrink-0 pl-14 sm:pl-0">
-                        <button
-                          type="button"
-                          onClick={() => setPreviewDoc(doc)}
-                          className="hx-pill-effect [--hx-pill-fill:#176BFF] inline-flex items-center gap-2 rounded-full border border-[#E5E9F0] bg-white hover:border-[#176BFF] hover:text-white px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#080B12] transition-colors cursor-pointer"
-                        >
-                          <Eye className="w-3.5 h-3.5" />
-                          <span>Preview</span>
-                        </button>
+                        {doc.pdfUrl ? (
+                          <>
+                            <a
+                              href={doc.pdfUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="hx-pill-effect [--hx-pill-fill:#176BFF] inline-flex items-center gap-2 rounded-full border border-[#E5E9F0] bg-white hover:border-[#176BFF] hover:text-white px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#080B12] transition-colors cursor-pointer"
+                            >
+                              <Eye className="w-3.5 h-3.5" />
+                              <span>Preview</span>
+                            </a>
 
-                        <button
-                          type="button"
-                          onClick={() => setPreviewDoc(doc)}
-                          className="hx-pill-effect [--hx-pill-fill:#080B12] inline-flex items-center gap-2 rounded-full bg-[#176BFF] text-white px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] shadow-[0_10px_24px_-10px_rgba(23,107,255,0.5)] transition-colors cursor-pointer"
-                        >
-                          <Download className="w-3.5 h-3.5" />
-                          <span>Download PDF</span>
-                        </button>
+                            <a
+                              href={doc.pdfUrl}
+                              download={doc.fileName ?? true}
+                              onClick={() => handleDownload(doc)}
+                              className="hx-pill-effect [--hx-pill-fill:#080B12] inline-flex items-center gap-2 rounded-full bg-[#176BFF] text-white px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] shadow-[0_10px_24px_-10px_rgba(23,107,255,0.5)] transition-colors cursor-pointer"
+                            >
+                              <Download className="w-3.5 h-3.5" />
+                              <span>Download PDF</span>
+                            </a>
+                          </>
+                        ) : (
+                          <>
+                            <button
+                              type="button"
+                              disabled
+                              aria-disabled="true"
+                              title="PDF not uploaded yet"
+                              className="inline-flex items-center gap-2 rounded-full border border-[#E5E9F0] bg-[#F8FAFC] px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#94A3B8] cursor-not-allowed select-none"
+                            >
+                              <Eye className="w-3.5 h-3.5" />
+                              <span>Preview</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              disabled
+                              aria-disabled="true"
+                              title="PDF not uploaded yet"
+                              className="inline-flex items-center gap-2 rounded-full border border-[#E5E9F0] bg-[#F8FAFC] px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#94A3B8] cursor-not-allowed select-none"
+                            >
+                              <Download className="w-3.5 h-3.5" />
+                              <span>Download PDF</span>
+                            </button>
+                          </>
+                        )}
                       </div>
                     </div>
                   ))}
@@ -217,85 +269,35 @@ export default function FinancialInformationPage() {
         </div>
       </section>
 
-      {/* Document Preview & Request Modal */}
-      {previewDoc && (
+      {/* Download Confirmation Toast */}
+      {downloadNotice && (
         <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={previewDoc.title}
-          onClick={() => setPreviewDoc(null)}
-          className="fixed inset-0 z-[100] bg-[#080B12]/75 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-6 right-6 z-[110] max-w-sm rounded-2xl bg-[#080B12] text-white border border-[#176BFF]/40 shadow-2xl px-5 py-4 flex items-start gap-3.5"
         >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-xl rounded-2xl overflow-hidden bg-white text-[#080B12] shadow-2xl border border-[#E5E9F0]"
-          >
-            <div className="bg-gradient-to-r from-[#080B12] via-[#101B32] to-[#176BFF] text-white px-6 py-5 flex items-start justify-between gap-4">
-              <div className="space-y-1">
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#93C5FD] block">
-                  {previewDoc.category} • {previewDoc.fiscalYear}
-                </span>
-                <h3 className="font-sans text-xl sm:text-2xl font-semibold">
-                  {previewDoc.title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                aria-label="Close document preview"
-                onClick={() => setPreviewDoc(null)}
-                className="h-9 w-9 rounded-full bg-white/15 hover:bg-white text-white hover:text-[#080B12] flex items-center justify-center transition-colors shrink-0"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="p-6 sm:p-7 space-y-5">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="rounded-full bg-[#EAF2FF] text-[#176BFF] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em]">
-                  {previewDoc.status}
-                </span>
-                <span className="rounded-full border border-[#E5E9F0] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#5C6676]">
-                  {COMPANY.legalName}
-                </span>
-              </div>
-
-              <p className="text-sm sm:text-base text-[#5C6676] leading-relaxed">
-                {previewDoc.summary}
-              </p>
-
-              <div className="rounded-xl bg-[#F8FAFC] border border-[#E5E9F0] p-4 text-xs text-[#5C6676] leading-relaxed">
-                For certified investor PDF copies or statutory compliance queries, contact our
-                corporate desk at{" "}
-                <a
-                  href={`mailto:${COMPANY.emailInfo}?subject=${encodeURIComponent(
-                    `Request: ${previewDoc.title}`
-                  )}`}
-                  className="text-[#176BFF] font-medium hover:underline"
-                >
-                  {COMPANY.emailInfo}
-                </a>
-                .
-              </div>
-
-              <div className="pt-2 flex flex-wrap items-center justify-end gap-3 border-t border-[#E5E9F0]">
-                <button
-                  type="button"
-                  onClick={() => setPreviewDoc(null)}
-                  className="rounded-full border border-[#E5E9F0] px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#5C6676] hover:border-[#176BFF] hover:text-[#080B12] transition-colors"
-                >
-                  Close
-                </button>
-                <Link
-                  href="/contact"
-                  onClick={() => setPreviewDoc(null)}
-                  className="hx-pill-effect [--hx-pill-fill:#080B12] inline-flex items-center gap-2 rounded-full bg-[#176BFF] text-white px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em]"
-                >
-                  <span>Request Copy</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
+          <div className="h-8 w-8 rounded-full bg-[#176BFF]/20 text-[#93C5FD] flex items-center justify-center shrink-0 mt-0.5">
+            <CheckCircle2 className="w-4 h-4" />
           </div>
+          <div className="min-w-0 flex-1">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#93C5FD]">
+              Downloading PDF
+            </p>
+            <p className="font-sans text-sm font-semibold text-white truncate mt-0.5">
+              {downloadNotice.title}
+            </p>
+            <p className="font-mono text-[11px] text-white/65 truncate">
+              {downloadNotice.fileName}
+            </p>
+          </div>
+          <button
+            type="button"
+            aria-label="Dismiss download message"
+            onClick={() => setDownloadNotice(null)}
+            className="text-white/60 hover:text-white transition-colors shrink-0"
+          >
+            <X className="w-4 h-4" />
+          </button>
         </div>
       )}
     </>
