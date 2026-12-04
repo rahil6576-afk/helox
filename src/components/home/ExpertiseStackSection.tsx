@@ -38,7 +38,7 @@ const EXPERTISE_ITEMS = [
       "High-power X3 MGA – G2 architecture with 180–1000 Vdc MPPT range, I-V curve diagnostics, and thermal engineering for heavy industry.",
     ctaLabel: "VIEW X3 MGA – G2",
     href: "/products/x3-mga-g2",
-    image: "/assets/scenes/industrial-inverter.jpg",
+    image: "/assets/scenes/industrial-inverters.jpg",
   },
   {
     id: "support",
@@ -65,7 +65,7 @@ const STACK_IMAGES = [
     baseClass: "top-14 right-4 sm:right-12 w-56 sm:w-72 aspect-[4/3] rotate-3 z-20",
   },
   {
-    src: "/assets/scenes/industrial-inverter.jpg",
+    src: "/assets/scenes/industrial-inverters.jpg",
     alt: "Industrial Solar Facility",
     baseClass: "bottom-8 left-10 sm:left-24 w-60 sm:w-72 aspect-[4/3] rotate-2 z-30",
   },

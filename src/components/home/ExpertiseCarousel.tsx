@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -33,7 +33,7 @@ const EXPERTISE_CARDS = [
     titleMuted: "inverter scale",
     description:
       "High-capacity 40–60 kW X3 MGA – G2 inverters featuring I-V curve diagnostics and integrated export power control.",
-    image: "/assets/scenes/industrial-inverter.jpg",
+    image: "/assets/scenes/industrial-inverters.jpg",
     href: "/products/x3-mga-g2",
   },
   {

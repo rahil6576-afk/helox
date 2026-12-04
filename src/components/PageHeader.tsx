@@ -41,7 +41,7 @@ const DEFAULT_HERO_BY_BREADCRUMB: Record<string, { image: string; alt: string }>
     alt: "Helox Power conversion and telemetry engineering",
   },
   PROJECTS: {
-    image: "/assets/scenes/industrial-inverter.jpg",
+    image: "/assets/scenes/industrial-inverters.jpg",
     alt: "Industrial and commercial solar power deployment",
   },
   EVENTS: {
@@ -61,7 +61,7 @@ const DEFAULT_HERO_BY_BREADCRUMB: Record<string, { image: string; alt: string }>
     alt: "Helox Power inverter warranty protection",
   },
   "REGISTER COMPLAINT": {
-    image: "/assets/scenes/industrial-inverter.jpg",
+    image: "/assets/scenes/industrial-inverters.jpg",
     alt: "Helox Power 24/7 service ticket intake",
   },
   CONTACT: {

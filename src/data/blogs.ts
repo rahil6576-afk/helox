@@ -52,7 +52,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "COMMERCIAL PERFORMANCE",
     date: "Dec 2025",
     readTime: "5 min read",
-    image: "/assets/scenes/industrial-inverter.jpg",
+    image: "/assets/scenes/industrial-inverters.jpg",
     excerpt:
       "How intelligent oversizing and periodic full-curve MPP scanning keep commercial and industrial arrays performing near 98.5% peak conversion efficiency.",
     content: [

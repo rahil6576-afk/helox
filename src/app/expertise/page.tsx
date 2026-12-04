@@ -37,7 +37,7 @@ const SECTORS = [
     title: "High-capacity conversion for heavy industry.",
     copy: "Designed to meet the energy demands of large-scale industrial machinery, the X3 MGA – G2 delivers 40–60 kW output with 180–1000 Vdc MPPT range, I-V curve diagnostics, remote maintenance, and advanced thermal dissipation.",
     specs: ["X3 MGA – G2 (40–60 kW)", "I-V Curve Diagnostics", "Export Power Control"],
-    image: "/assets/scenes/industrial-inverter.jpg",
+    image: "/assets/scenes/industrial-inverters.jpg",
     href: "/products/x3-mga-g2",
     cta: "EXPLORE X3 MGA – G2",
   },

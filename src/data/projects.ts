@@ -71,7 +71,7 @@ export const PROJECT_NODES: ProjectNode[] = [
     mapPos: { x: 194, y: 216 },
     category: "Industrial",
     systemSeries: "X3 MGA – G2 (40 – 60 kW)",
-    image: "/assets/scenes/industrial-inverter.jpg",
+    image: "/assets/scenes/industrial-inverters.jpg",
     description:
       "Heavy-duty three-phase industrial solar conversion presented at Renewable Energy India (REI) Expo 2025 with I-V curve diagnostics and export power control.",
     verifiedNote: "Verified REI Expo 2025 Showcase",

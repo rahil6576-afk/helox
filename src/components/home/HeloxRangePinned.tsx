@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -29,7 +29,7 @@ const RANGE_SLIDES: RangeSlide[] = [
       "X1 Mini G4 and X1 Boost G4 deliver up to 98% efficiency with a 50V start-up voltage and real-time Wi-Fi monitoring for Indian homes.",
     href: "/single-phase",
     leftImage: {
-      src: "/assets/scenes/residential-inverter.jpg",
+      src: "/assets/scenes/residential-solar.jpg",
       alt: "Residential solar rooftop installation",
     },
     rightImage: {
@@ -45,7 +45,7 @@ const RANGE_SLIDES: RangeSlide[] = [
       "X3 MIC G2 pairs 200% DC oversizing and 98.3% peak efficiency with IP66 weatherproofing for commercial rooftops and offices.",
     href: "/products/x3-mic-g2",
     leftImage: {
-      src: "/assets/scenes/commercial-inverter.jpg",
+      src: "/assets/scenes/commercial-solar.jpg",
       alt: "Commercial building rooftop solar array",
     },
     rightImage: {
@@ -61,8 +61,8 @@ const RANGE_SLIDES: RangeSlide[] = [
       "X3 Pro G2 achieves up to 98.5% conversion efficiency with 32A per MPP tracker, intelligent load management, and built-in export control.",
     href: "/products/x3-pro-g2",
     leftImage: {
-      src: "/assets/scenes/industrial-inverter.jpg",
-      alt: "Large-scale industrial solar plant",
+      src: "/assets/scenes/industrial-inverters.jpg",
+      alt: "High-capacity industrial three-phase string inverters",
     },
     rightImage: {
       src: "/assets/products/x3-pro-g2.webp",
@@ -77,7 +77,7 @@ const RANGE_SLIDES: RangeSlide[] = [
       "X3 MGA – G2 delivers 98.4% efficiency, 180–1000 Vdc MPPT range, I-V curve diagnostics, and remote maintenance at industrial scale.",
     href: "/products/x3-mga-g2",
     leftImage: {
-      src: "/assets/scenes/engineering-telemetry.jpg",
+      src: "/assets/scenes/engineering-control.jpg",
       alt: "Smart inverter control and telemetry room",
     },
     rightImage: {
@@ -123,16 +123,14 @@ export default function HeloxRangePinned() {
 
       // Initialize slide 0 visible at progress 0
       const updateFromProgress = (progress: number) => {
-        // 1. Translate left & right image columns (desktop)
+        // 1. Translate left & right image columns in lockstep so both align with center text
         if (leftCol) {
           const leftDist = Math.max(0, leftCol.scrollHeight - vh);
           leftCol.style.transform = `translate3d(0, ${-leftDist * progress}px, 0)`;
         }
         if (rightCol) {
           const rightDist = Math.max(0, rightCol.scrollHeight - vh);
-          // 1.15x speed factor + staggered start offset
-          const offset = vh * 0.22;
-          rightCol.style.transform = `translate3d(0, ${offset - rightDist * progress * 1.15}px, 0)`;
+          rightCol.style.transform = `translate3d(0, ${-rightDist * progress}px, 0)`;
         }
         if (mobileStrip) {
           const maxMob = Math.max(0, mobileStrip.scrollWidth - window.innerWidth);
@@ -231,9 +229,8 @@ export default function HeloxRangePinned() {
           {RANGE_SLIDES.map((slide, idx) => (
             <div
               key={slide.id}
-              className={`grid grid-cols-1 md:grid-cols-2 gap-10 items-center ${
-                idx >= 2 ? "hidden md:grid" : ""
-              }`}
+              className={`grid grid-cols-1 md:grid-cols-2 gap-10 items-center ${idx >= 2 ? "hidden md:grid" : ""
+                }`}
             >
               <div className="relative aspect-[3/4] max-w-sm mx-auto w-full overflow-hidden rounded-[20px] bg-[#f8f9fb]">
                 <Image
@@ -293,8 +290,13 @@ export default function HeloxRangePinned() {
         {/* DESKTOP LEFT IMAGE COLUMN */}
         <div
           ref={leftColRef}
-          className="hidden md:flex flex-col absolute left-6 lg:left-12 top-0 pt-[18vh] pb-[18vh] will-change-transform"
-          style={{ width: "22vw", gap: "var(--range-col-gap)" }}
+          className="hidden md:flex flex-col absolute left-6 lg:left-12 top-0 will-change-transform"
+          style={{
+            width: "22vw",
+            gap: "var(--range-col-gap)",
+            paddingTop: "calc(50vh - 14.67vw)",
+            paddingBottom: "calc(50vh - 14.67vw)",
+          }}
         >
           {RANGE_SLIDES.map((slide) => (
             <div
@@ -314,11 +316,16 @@ export default function HeloxRangePinned() {
           ))}
         </div>
 
-        {/* DESKTOP RIGHT IMAGE COLUMN (staggered + 1.15x parallax) */}
+        {/* DESKTOP RIGHT IMAGE COLUMN (aligned in lockstep with left & center) */}
         <div
           ref={rightColRef}
-          className="hidden md:flex flex-col absolute right-6 lg:right-12 top-0 pt-[8vh] pb-[18vh] will-change-transform"
-          style={{ width: "22vw", gap: "var(--range-col-gap)" }}
+          className="hidden md:flex flex-col absolute right-6 lg:right-12 top-0 will-change-transform"
+          style={{
+            width: "22vw",
+            gap: "var(--range-col-gap)",
+            paddingTop: "calc(50vh - 14.67vw)",
+            paddingBottom: "calc(50vh - 14.67vw)",
+          }}
         >
           {RANGE_SLIDES.map((slide) => (
             <div
@@ -372,11 +379,9 @@ export default function HeloxRangePinned() {
                 ref={(el) => {
                   slideRefs.current[idx] = el;
                 }}
-                className={`absolute inset-0 flex-col items-center justify-center space-y-4 will-change-transform ${
-                  idx >= 2 ? "hidden md:flex" : "flex"
-                } ${
-                  isActive ? "pointer-events-auto" : "pointer-events-none"
-                }`}
+                className={`absolute inset-0 flex-col items-center justify-center space-y-4 will-change-transform ${idx >= 2 ? "hidden md:flex" : "flex"
+                  } ${isActive ? "pointer-events-auto" : "pointer-events-none"
+                  }`}
                 style={{ opacity: idx === 0 ? 1 : 0 }}
               >
                 <span

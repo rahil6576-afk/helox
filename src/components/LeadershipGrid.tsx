@@ -96,7 +96,7 @@ export default function LeadershipGrid() {
     <>
       <section className="bg-white text-[#080B12] py-16 sm:py-20 lg:py-24 border-b border-[#E5E9F0]">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
             <div className="lg:col-span-7">
               <h2 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.02em] text-[#080B12]">
                 The People Powering Helox Power

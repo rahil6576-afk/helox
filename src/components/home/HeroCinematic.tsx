@@ -26,7 +26,7 @@ const SCENES = [
     tag: "COMMERCIAL & INDUSTRIAL",
     title: "Scalable three-phase architecture for factories and enterprise campuses.",
     metric: "3 – 60 kW THREE PHASE",
-    image: "/assets/scenes/industrial-inverter.jpg",
+    image: "/assets/scenes/industrial-inverters.jpg",
   },
   {
     index: "04",

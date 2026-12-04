@@ -73,7 +73,7 @@ const MEDIA_ITEMS: MediaItem[] = [
   {
     id: "bottom-right",
     type: "image",
-    src: "/assets/scenes/industrial-inverter.jpg",
+    src: "/assets/scenes/industrial-inverters.jpg",
     alt: "Industrial solar power plant",
     x: 190,
     y: 62,
