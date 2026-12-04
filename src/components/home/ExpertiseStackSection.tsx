@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -16,7 +16,7 @@ const EXPERTISE_ITEMS = [
       "Convert rooftop solar DC into clean household AC, reducing grid dependence and lowering electricity bills with real-time app monitoring.",
     ctaLabel: "EXPLORE SINGLE PHASE",
     href: "/single-phase",
-    image: "/assets/scenes/residential-solar.jpg",
+    image: "/assets/scenes/residential-inverter.jpg",
   },
   {
     id: "commercial",
@@ -27,7 +27,7 @@ const EXPERTISE_ITEMS = [
       "Built for offices, institutions, and commercial campuses with 200% DC oversizing, intelligent load management, and export power control.",
     ctaLabel: "EXPLORE THREE PHASE",
     href: "/three-phase",
-    image: "/assets/scenes/commercial-solar.jpg",
+    image: "/assets/scenes/commercial-inverter.jpg",
   },
   {
     id: "industrial",
@@ -38,7 +38,7 @@ const EXPERTISE_ITEMS = [
       "High-power X3 MGA – G2 architecture with 180–1000 Vdc MPPT range, I-V curve diagnostics, and thermal engineering for heavy industry.",
     ctaLabel: "VIEW X3 MGA – G2",
     href: "/products/x3-mga-g2",
-    image: "/assets/scenes/industrial-solar.jpg",
+    image: "/assets/scenes/industrial-inverter.jpg",
   },
   {
     id: "support",
@@ -49,28 +49,28 @@ const EXPERTISE_ITEMS = [
       "Always-on complaint registration, automatic ticketing, one-call remote diagnostics, field engineering visits, and 72-hour replacement terms.",
     ctaLabel: "VIEW SUPPORT JOURNEY",
     href: "/support",
-    image: "/assets/scenes/engineering-control.jpg",
+    image: "/assets/scenes/engineering-telemetry.jpg",
   },
 ];
 
 const STACK_IMAGES = [
   {
-    src: "/assets/scenes/residential-solar.jpg",
+    src: "/assets/scenes/residential-inverter.jpg",
     alt: "Residential Solar Rooftop",
     baseClass: "top-4 left-4 sm:left-10 w-52 sm:w-64 aspect-[4/3] -rotate-6 z-10",
   },
   {
-    src: "/assets/scenes/commercial-solar.jpg",
+    src: "/assets/scenes/commercial-inverter.jpg",
     alt: "Commercial Solar Array",
     baseClass: "top-14 right-4 sm:right-12 w-56 sm:w-72 aspect-[4/3] rotate-3 z-20",
   },
   {
-    src: "/assets/scenes/industrial-solar.jpg",
+    src: "/assets/scenes/industrial-inverter.jpg",
     alt: "Industrial Solar Facility",
     baseClass: "bottom-8 left-10 sm:left-24 w-60 sm:w-72 aspect-[4/3] rotate-2 z-30",
   },
   {
-    src: "/assets/scenes/engineering-control.jpg",
+    src: "/assets/scenes/engineering-telemetry.jpg",
     alt: "Inverter Engineering Wall",
     baseClass: "bottom-2 right-8 sm:right-20 w-52 sm:w-64 aspect-[4/3] -rotate-3 z-40",
   },

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, Download, Eye, FileText, X } from "lucide-react";
@@ -38,6 +38,8 @@ const FINANCIAL_GROUPS: FinancialGroup[] = [
         status: "Published Record",
         summary:
           "Comprehensive annual report covering Helox Power Pvt. Ltd. operational highlights, governance disclosures, and audited financial statements for FY 2024–25.",
+        pdfUrl: "/documents/Annual_Report_FY_2024-25.pdf",
+        fileName: "Annual_Report_FY_2024-25.pdf",
       },
       {
         id: "ar-2023-24",
@@ -157,7 +159,7 @@ export default function FinancialInformationPage() {
         title="Financial"
         italicWord="Information"
         breadcrumb="FINANCIAL INFORMATION"
-        heroImage="/assets/scenes/commercial-solar.jpg"
+        heroImage="/assets/scenes/commercial-inverter.jpg"
         heroImageAlt="Helox Power Commercial Solar Architecture"
         description="Access Helox Power Pvt. Ltd. statutory disclosures, annual reports, and financial filings."
       />

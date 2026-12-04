@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -29,7 +29,7 @@ const RANGE_SLIDES: RangeSlide[] = [
       "X1 Mini G4 and X1 Boost G4 deliver up to 98% efficiency with a 50V start-up voltage and real-time Wi-Fi monitoring for Indian homes.",
     href: "/single-phase",
     leftImage: {
-      src: "/assets/scenes/residential-solar.jpg",
+      src: "/assets/scenes/residential-inverter.jpg",
       alt: "Residential solar rooftop installation",
     },
     rightImage: {
@@ -45,7 +45,7 @@ const RANGE_SLIDES: RangeSlide[] = [
       "X3 MIC G2 pairs 200% DC oversizing and 98.3% peak efficiency with IP66 weatherproofing for commercial rooftops and offices.",
     href: "/products/x3-mic-g2",
     leftImage: {
-      src: "/assets/scenes/commercial-solar.jpg",
+      src: "/assets/scenes/commercial-inverter.jpg",
       alt: "Commercial building rooftop solar array",
     },
     rightImage: {
@@ -61,7 +61,7 @@ const RANGE_SLIDES: RangeSlide[] = [
       "X3 Pro G2 achieves up to 98.5% conversion efficiency with 32A per MPP tracker, intelligent load management, and built-in export control.",
     href: "/products/x3-pro-g2",
     leftImage: {
-      src: "/assets/scenes/industrial-solar.jpg",
+      src: "/assets/scenes/industrial-inverter.jpg",
       alt: "Large-scale industrial solar plant",
     },
     rightImage: {
@@ -77,7 +77,7 @@ const RANGE_SLIDES: RangeSlide[] = [
       "X3 MGA – G2 delivers 98.4% efficiency, 180–1000 Vdc MPPT range, I-V curve diagnostics, and remote maintenance at industrial scale.",
     href: "/products/x3-mga-g2",
     leftImage: {
-      src: "/assets/scenes/engineering-control.jpg",
+      src: "/assets/scenes/engineering-telemetry.jpg",
       alt: "Smart inverter control and telemetry room",
     },
     rightImage: {

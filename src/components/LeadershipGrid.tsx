@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MapPin, ShieldCheck, Cpu, Users, Globe2, X } from "lucide-react";
+import { ArrowUpRight, MapPin, ShieldCheck, Cpu, Globe2, X } from "lucide-react";
 
 export interface LeadershipMember {
   id: string;
@@ -15,73 +15,57 @@ export interface LeadershipMember {
   image: string;
   bio: string;
   responsibilities: string[];
-  iconName: "shield" | "cpu" | "users" | "globe";
+  iconName: "shield" | "cpu" | "globe";
 }
 
-const LEADERSHIP_MEMBERS: LeadershipMember[] = [
+const BOARD_DIRECTORS: LeadershipMember[] = [
   {
-    id: "executive-director",
-    name: "Managing Director",
-    designation: "Promoter & Executive Leadership",
-    department: "Executive & Corporate Governance",
+    id: "dilipkumar-patel",
+    name: "Mr. Dilipkumar Patel",
+    designation: "Promoter, Managing Director cum Chairman",
+    department: "Board of Directors & Governance",
     location: "Gandhinagar HQ, Gujarat",
-    experience: "Corporate Strategy, BIS Compliance & Partner Ecosystem",
-    image: "/assets/leadership/leader-1.jpg",
-    bio: "Guides Helox Power's long-term inverter roadmap, manufacturing quality standards, and strategic renewable partnerships from our Shreedhar Aurum headquarters in Gandhinagar.",
+    experience: "45+ Years in Business Activities",
+    image: "/assets/leadership/dilipkumar-patel.webp",
+    bio: "Brings over 45 years of business leadership to Helox Power Pvt. Ltd., guiding corporate governance, long-term manufacturing vision, and institutional trust across India's clean-energy sector.",
     responsibilities: [
-      "Overall corporate governance and long-term product roadmap",
-      "BIS certification, grid-code compliance, and quality assurance",
-      "National EPC, distributor, and institutional partnerships",
+      "Board chairmanship, corporate governance, and strategic direction",
+      "Long-term capital allocation and manufacturing expansion",
+      "Key institutional, regulatory, and strategic partner relationships",
     ],
     iconName: "shield",
   },
   {
-    id: "head-rd",
-    name: "Head of Power Electronics",
-    designation: "VP — Engineering & Telemetry R&D",
-    department: "Power Electronics & Telemetry R&D",
-    location: "Engineering Control Center",
-    experience: "MPPT Algorithms, IP66 Thermal Design & Cloud Telemetry",
-    image: "/assets/leadership/leader-2.jpg",
-    bio: "Leads hardware architecture, MPPT tracking optimization, and real-time cloud diagnostics across Helox Power's X1 single-phase and X3 three-phase grid-tie inverter platforms.",
+    id: "maulik-patel",
+    name: "Mr. Maulik Patel",
+    designation: "Director",
+    department: "Sales, Marketing & Renewable Energy",
+    location: "Gandhinagar HQ, Gujarat",
+    experience: "10+ Years in Sales, Marketing and Renewable Energy.",
+    image: "/assets/leadership/maulik-patel.webp",
+    bio: "Leads commercial growth, national distribution channels, and brand positioning across residential, commercial, and industrial solar inverter markets.",
     responsibilities: [
-      "50V low start-up voltage and dual/multi-MPPT tuning",
-      "IP66 thermal-mechanical enclosure engineering for Indian summers",
-      "Real-time Wi-Fi/4G telemetry and remote firmware updates",
-    ],
-    iconName: "cpu",
-  },
-  {
-    id: "head-service",
-    name: "National Service Head",
-    designation: "Director — Field Service & Warranty",
-    department: "Pan-India Field Service & Warranty",
-    location: "National Service Desk",
-    experience: "24/7 Auto-Ticketing, Remote Diagnostics & 72-Hr Replacement",
-    image: "/assets/leadership/leader-3.jpg",
-    bio: "Oversees Helox Power's 5-step service escalation workflow, ensuring residential and industrial customers receive single-call remote diagnostics and rapid field engineer dispatch.",
-    responsibilities: [
-      "24/7 complaint intake and automated service ticket routing",
-      "One-call remote grid-sync and firmware troubleshooting",
-      "72-hour replacement commitment under published warranty terms",
-    ],
-    iconName: "users",
-  },
-  {
-    id: "regional-head",
-    name: "Regional Commercial Head",
-    designation: "Head — State & Regional Operations",
-    department: "Regional & State Commercial Heads",
-    location: "West • North • Pan-India",
-    experience: "Residential, Commercial & Industrial Solar Deployments",
-    image: "/assets/leadership/leader-4.jpg",
-    bio: "Coordinates state heads, technical sales engineers, and exhibition showcases across Gujarat, Uttar Pradesh, and key solar corridors nationwide.",
-    responsibilities: [
-      "State-level EPC enablement and installer training",
-      "Commercial and 40–60 kW industrial project sizing support",
-      "National renewable energy expo & technical showcase leadership",
+      "Pan-India distributor, EPC, and channel partner expansion",
+      "Go-to-market strategy for X1 and X3 grid-tie inverter platforms",
+      "Renewable energy market development and customer growth",
     ],
     iconName: "globe",
+  },
+  {
+    id: "narendrakumar-devada",
+    name: "Mr. Narendrakumar Hansaji Devada",
+    designation: "Director",
+    department: "Solar Industry & Operations",
+    location: "Gandhinagar HQ, Gujarat",
+    experience: "10+ Years in Solar Industry.",
+    image: "/assets/leadership/narendrakumar-devada.webp",
+    bio: "Brings over a decade of hands-on solar industry expertise, overseeing project execution standards, field reliability, and operational excellence.",
+    responsibilities: [
+      "Solar project execution alignment and technical partner support",
+      "Operational quality benchmarks and supply-chain coordination",
+      "Field deployment readiness across utility, C&I, and rooftop segments",
+    ],
+    iconName: "cpu",
   },
 ];
 
@@ -91,8 +75,6 @@ function MemberIcon({ name, className }: { name: LeadershipMember["iconName"]; c
       return <ShieldCheck className={className} />;
     case "cpu":
       return <Cpu className={className} />;
-    case "users":
-      return <Users className={className} />;
     case "globe":
       return <Globe2 className={className} />;
   }
@@ -129,38 +111,49 @@ export default function LeadershipGrid() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {LEADERSHIP_MEMBERS.map((member) => (
-              <button
-                key={member.id}
-                type="button"
-                onClick={() => setSelectedMember(member)}
-                className="group text-left rounded-2xl overflow-hidden border border-[#E5E9F0] bg-white shadow-[0_12px_30px_-18px_rgba(8,11,18,0.12)] hover:border-[#176BFF] hover:shadow-[0_20px_44px_-18px_rgba(23,107,255,0.22)] transition-all flex flex-col cursor-pointer"
-              >
-                <div className="relative aspect-[4/4.1] w-full overflow-hidden bg-[#EEF2F7]">
-                  <Image
-                    src={member.image}
-                    alt={member.name}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute top-3 right-3 z-20 h-9 w-9 rounded-full bg-white/95 backdrop-blur-sm border border-[#E5E9F0] flex items-center justify-center text-[#176BFF] shadow-sm">
-                    <MemberIcon name={member.iconName} className="w-4 h-4" />
-                  </div>
-                </div>
+          <div className="space-y-6">
+            <div className="flex items-center justify-between border-b border-[#E5E9F0] pb-3">
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#176BFF]">
+                BOARD OF DIRECTORS
+              </span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7D8798]">
+                PROMOTERS &amp; DIRECTORS
+              </span>
+            </div>
 
-                <div className="p-5 space-y-1.5 flex-1">
-                  <h3 className="font-sans text-base font-semibold text-[#080B12] group-hover:text-[#176BFF] transition-colors leading-snug">
-                    {member.name}
-                  </h3>
-                  <p className="text-xs font-semibold text-[#176BFF]">{member.designation}</p>
-                  <p className="text-xs text-[#7D8798] leading-relaxed pt-1">
-                    {member.experience}
-                  </p>
-                </div>
-              </button>
-            ))}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {BOARD_DIRECTORS.map((member) => (
+                <button
+                  key={member.id}
+                  type="button"
+                  onClick={() => setSelectedMember(member)}
+                  className="group text-left rounded-2xl overflow-hidden border border-[#E5E9F0] bg-white shadow-[0_12px_30px_-18px_rgba(8,11,18,0.12)] hover:border-[#176BFF] hover:shadow-[0_20px_44px_-18px_rgba(23,107,255,0.22)] transition-all flex flex-col cursor-pointer"
+                >
+                  <div className="relative aspect-[4/4.1] w-full overflow-hidden bg-[#F8FAFC]">
+                    <Image
+                      src={member.image}
+                      alt={member.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute top-3 right-3 z-20 h-9 w-9 rounded-full bg-white/95 backdrop-blur-sm border border-[#E5E9F0] flex items-center justify-center text-[#176BFF] shadow-sm">
+                      <MemberIcon name={member.iconName} className="w-4 h-4" />
+                    </div>
+                  </div>
+
+                  <div className="p-6 space-y-1.5 flex-1 border-t border-[#E5E9F0]/60">
+                    <h3 className="font-sans text-lg font-semibold text-[#080B12] group-hover:text-[#176BFF] transition-colors leading-snug">
+                      {member.name}
+                    </h3>
+                    <p className="text-xs font-semibold text-[#176BFF]">{member.designation}</p>
+                    <p className="text-xs text-[#7D8798] leading-relaxed pt-1">
+                      {member.experience}
+                    </p>
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>

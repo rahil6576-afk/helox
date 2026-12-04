@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -297,7 +297,7 @@ export default function BrandIntroAndStats() {
           <div className="lg:col-span-6 relative">
             <div className="intro-reveal relative aspect-[4/3] w-full overflow-hidden border border-[#E5E9F0] bg-[#EAF2FF]">
               <Image
-                src="/assets/scenes/residential-solar.jpg"
+                src="/assets/scenes/residential-inverter.jpg"
                 alt="Helox Power Residential Solar Installation"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"

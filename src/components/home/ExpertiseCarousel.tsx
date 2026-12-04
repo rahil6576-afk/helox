@@ -10,30 +10,30 @@ const EXPERTISE_CARDS = [
     id: "residential",
     icon: Sun,
     titleDark: "Residential",
-    titleMuted: "solar systems",
+    titleMuted: "inverter systems",
     description:
       "Convert rooftop solar DC into clean household AC with 50V low start-up voltage and real-time app monitoring (1.2 – 6 kW).",
-    image: "/assets/scenes/residential-solar.jpg",
+    image: "/assets/scenes/residential-inverter.jpg",
     href: "/single-phase",
   },
   {
     id: "commercial",
     icon: Building2,
     titleDark: "Commercial",
-    titleMuted: "rooftop power",
+    titleMuted: "grid-tie inverters",
     description:
       "Three-phase grid-tie performance up to 98.5% efficiency with 200% DC oversizing and intelligent load management.",
-    image: "/assets/scenes/commercial-solar.jpg",
+    image: "/assets/scenes/commercial-inverter.jpg",
     href: "/three-phase",
   },
   {
     id: "industrial",
     icon: Factory,
     titleDark: "Industrial",
-    titleMuted: "energy scale",
+    titleMuted: "inverter scale",
     description:
       "High-capacity 40–60 kW X3 MGA – G2 inverters featuring I-V curve diagnostics and integrated export power control.",
-    image: "/assets/scenes/industrial-solar.jpg",
+    image: "/assets/scenes/industrial-inverter.jpg",
     href: "/products/x3-mga-g2",
   },
   {
@@ -43,7 +43,7 @@ const EXPERTISE_CARDS = [
     titleMuted: "grid telemetry",
     description:
       "Continuous cloud diagnostics and IP66 environmental protection engineered for extreme Indian operating conditions.",
-    image: "/assets/scenes/engineering-control.jpg",
+    image: "/assets/scenes/engineering-telemetry.jpg",
     href: "/expertise",
   },
 ];

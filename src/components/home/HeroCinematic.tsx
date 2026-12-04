@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -19,21 +19,21 @@ const SCENES = [
     tag: "PRECISION HARDWARE",
     title: "High-density power conversion engineered for 98.5% peak efficiency.",
     metric: "IP66 • GLOBAL MPP SCAN",
-    image: "/assets/scenes/engineering-control.jpg",
+    image: "/assets/scenes/engineering-telemetry.jpg",
   },
   {
     index: "03",
     tag: "COMMERCIAL & INDUSTRIAL",
     title: "Scalable three-phase architecture for factories and enterprise campuses.",
     metric: "3 – 60 kW THREE PHASE",
-    image: "/assets/scenes/industrial-solar.jpg",
+    image: "/assets/scenes/industrial-inverter.jpg",
   },
   {
     index: "04",
     tag: "CONTINUOUS TELEMETRY",
     title: "Real-time cloud diagnostics backed by 24/7 engineering support.",
     metric: "72-HR REPLACEMENT BACKING",
-    image: "/assets/scenes/commercial-solar.jpg",
+    image: "/assets/scenes/commercial-inverter.jpg",
   },
 ];
 

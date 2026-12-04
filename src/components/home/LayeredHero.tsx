@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -43,7 +43,7 @@ const MEDIA_ITEMS: MediaItem[] = [
   {
     id: "top-left",
     type: "image",
-    src: "/assets/scenes/engineering-control.jpg",
+    src: "/assets/scenes/engineering-telemetry.jpg",
     alt: "Helox engineering telemetry control",
     x: -175,
     y: -48,
@@ -53,7 +53,7 @@ const MEDIA_ITEMS: MediaItem[] = [
   {
     id: "bottom-left",
     type: "image",
-    src: "/assets/scenes/residential-solar.jpg",
+    src: "/assets/scenes/residential-inverter.jpg",
     alt: "Residential rooftop solar installation",
     x: -125,
     y: 86,
@@ -63,7 +63,7 @@ const MEDIA_ITEMS: MediaItem[] = [
   {
     id: "top-right",
     type: "image",
-    src: "/assets/scenes/commercial-solar.jpg",
+    src: "/assets/scenes/commercial-inverter.jpg",
     alt: "Commercial solar array",
     x: 138,
     y: -58,
@@ -73,7 +73,7 @@ const MEDIA_ITEMS: MediaItem[] = [
   {
     id: "bottom-right",
     type: "image",
-    src: "/assets/scenes/industrial-solar.jpg",
+    src: "/assets/scenes/industrial-inverter.jpg",
     alt: "Industrial solar power plant",
     x: 190,
     y: 62,

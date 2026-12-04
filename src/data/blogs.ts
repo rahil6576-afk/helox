@@ -1,4 +1,4 @@
-export interface BlogPost {
+﻿export interface BlogPost {
   id: string;
   title: string;
   category: string;
@@ -18,7 +18,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "SINGLE-PHASE ENGINEERING",
     date: "Feb 2026",
     readTime: "4 min read",
-    image: "/assets/scenes/residential-solar.jpg",
+    image: "/assets/scenes/residential-inverter.jpg",
     excerpt:
       "Why early-morning and late-evening DC wake-up thresholds matter for rooftop homes—and how the X1 Mini G4 and X1 Boost G4 capture extra generation hours.",
     content: [
@@ -35,7 +35,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "SYSTEM ARCHITECTURE",
     date: "Jan 2026",
     readTime: "5 min read",
-    image: "/assets/scenes/commercial-solar.jpg",
+    image: "/assets/scenes/commercial-inverter.jpg",
     excerpt:
       "A practical sizing guide comparing 1.2–6 kW single-phase home systems against 3–60 kW three-phase commercial and industrial deployments.",
     content: [
@@ -52,7 +52,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "COMMERCIAL PERFORMANCE",
     date: "Dec 2025",
     readTime: "5 min read",
-    image: "/assets/scenes/industrial-solar.jpg",
+    image: "/assets/scenes/industrial-inverter.jpg",
     excerpt:
       "How intelligent oversizing and periodic full-curve MPP scanning keep commercial and industrial arrays performing near 98.5% peak conversion efficiency.",
     content: [
@@ -69,7 +69,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "RELIABILITY & TELEMETRY",
     date: "Nov 2025",
     readTime: "4 min read",
-    image: "/assets/scenes/engineering-control.jpg",
+    image: "/assets/scenes/engineering-telemetry.jpg",
     excerpt:
       "From 48°C summer rooftops in Gujarat to coastal humidity and dust storms—why enclosure sealing and 24/7 remote diagnostics protect long-term uptime.",
     content: [

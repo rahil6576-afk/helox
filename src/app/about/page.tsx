@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
@@ -26,7 +26,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 relative aspect-[4/3] overflow-hidden border border-[#E5E9F0] bg-[#101B32]">
             <Image
-              src="/assets/scenes/engineering-control.jpg"
+              src="/assets/scenes/engineering-telemetry.jpg"
               alt="Helox Power Engineering Facility"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"

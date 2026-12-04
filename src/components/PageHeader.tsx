@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
 
 interface HeroMetric {
@@ -25,23 +25,23 @@ const DEFAULT_HERO_BY_BREADCRUMB: Record<string, { image: string; alt: string }>
     alt: "Helox Power solar architecture",
   },
   LEADERSHIP: {
-    image: "/assets/scenes/engineering-control.jpg",
+    image: "/assets/scenes/engineering-telemetry.jpg",
     alt: "Helox Power engineering leadership and telemetry operations",
   },
   "SINGLE PHASE": {
-    image: "/assets/scenes/residential-solar.jpg",
+    image: "/assets/scenes/residential-inverter.jpg",
     alt: "Residential single-phase solar rooftop installation",
   },
   "THREE PHASE": {
-    image: "/assets/scenes/commercial-solar.jpg",
+    image: "/assets/scenes/commercial-inverter.jpg",
     alt: "Commercial three-phase solar installation",
   },
   "OUR EXPERTISE": {
-    image: "/assets/scenes/engineering-control.jpg",
+    image: "/assets/scenes/engineering-telemetry.jpg",
     alt: "Helox Power conversion and telemetry engineering",
   },
   PROJECTS: {
-    image: "/assets/scenes/industrial-solar.jpg",
+    image: "/assets/scenes/industrial-inverter.jpg",
     alt: "Industrial and commercial solar power deployment",
   },
   EVENTS: {
@@ -49,7 +49,7 @@ const DEFAULT_HERO_BY_BREADCRUMB: Record<string, { image: string; alt: string }>
     alt: "Helox Power at renewable energy trade exhibitions",
   },
   CAREERS: {
-    image: "/assets/scenes/commercial-solar.jpg",
+    image: "/assets/scenes/commercial-inverter.jpg",
     alt: "Helox Power team and solar operations",
   },
   BLOG: {
@@ -61,7 +61,7 @@ const DEFAULT_HERO_BY_BREADCRUMB: Record<string, { image: string; alt: string }>
     alt: "Helox Power inverter warranty protection",
   },
   "REGISTER COMPLAINT": {
-    image: "/assets/scenes/industrial-solar.jpg",
+    image: "/assets/scenes/industrial-inverter.jpg",
     alt: "Helox Power 24/7 service ticket intake",
   },
   CONTACT: {
