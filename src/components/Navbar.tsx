@@ -27,6 +27,13 @@ const NAV_ITEMS = [
   { label: "Careers", href: "/careers" },
   { label: "Blog", href: "/blog" },
   {
+    label: "Investors",
+    href: "/financial-information",
+    children: [
+      { label: "Financial Information", href: "/financial-information", sub: "Reports & Filings" },
+    ],
+  },
+  {
     label: "Support",
     href: "/warranty",
     children: [

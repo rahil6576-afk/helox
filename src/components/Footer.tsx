@@ -54,6 +54,7 @@ export default function Footer() {
                 { label: "Events", href: "/events" },
                 { label: "Careers", href: "/careers" },
                 { label: "Blog", href: "/blog" },
+                { label: "Financial Information", href: "/financial-information" },
                 { label: "Contact Us", href: "/contact" },
               ].map((link) => (
                 <li key={link.href}>

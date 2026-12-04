@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/careers",
     "/events",
     "/blog",
+    "/financial-information",
   ];
 
   const lastModified = new Date("2026-12-01");
